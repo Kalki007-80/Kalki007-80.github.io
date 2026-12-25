@@ -39,20 +39,22 @@
     "Communication",
     "Engineering decision-making"
   ],
-  "location": "[ADD LOCATION]",
+  "location": "Coimbatore",
   "photo": "[UPLOAD IMAGE]",
-  "email": "[ADD EMAIL]",
+  "email": "mukesoct76@gmail.com",
   "resume": "[ADD RESUME]",
   "socials": {
-    "GitHub": "[ADD LINK]",
-    "LinkedIn": "[ADD LINK]",
-    "TryHackMe": "[ADD LINK]",
-    "Hack The Box": "[ADD LINK]",
+    "GitHub": "https://github.com/Kalki007-80",
+    "LinkedIn": "https://www.linkedin.com/in/mukesh-s-b7390b386?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "TryHackMe": "https://tryhackme.com/p/cehka1k1ka11?utm_campaign=social_share&utm_medium=social&utm_content=profile&cardVersion=38eaf44e2a33&utm_source=copy&share_date=2026-12-25&sharerId=68afef269f35a93165eca5a1",
+    "Hack The Box": "https://profile.hackthebox.com/profile/019fa8db-3722-7283-ac95-180f21a8d3f0?utm_medium=copy_url",
     "PortSwigger": "[ADD LINK]",
-    "CyLab CTF": "[ADD LINK]",
+    "CyLab CTF": "https://learn.cylabacademy.org/users/Kalki_7",
     "Other CTF platform": "[ADD LINK]",
     "Technical blog": "[ADD LINK]",
     "KCT placement portal": "[ADD LINK]"
   },
-  "_handle": "Guss"
+  "_handle": "Guss",
+  "phone": "",
+  "photos": []
 }
