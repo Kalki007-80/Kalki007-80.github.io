@@ -27,3 +27,12 @@ THE SOFTWARE.
 Archivo font: SIL Open Font License, see assets/fonts/OFL.txt
 Land map: Natural Earth, public domain, via world-atlas
 JetBrains Mono font: SIL Open Font License, see assets/fonts/JetBrainsMono-OFL.txt
+
+
+qrcode-generator 2.0.4 (qr.js)
+
+Copyright (c) 2009 Kazuhiko Arase. The same MIT License text applies.
+"QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+
+
+Simple Icons 13.21.0 (brand logos in contact.js), CC0 1.0. The logos belong to their owners.

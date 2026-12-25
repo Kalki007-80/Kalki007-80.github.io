@@ -1,4 +1,5 @@
 // Draws every page from the JSON files in data/. Content never enters the page as HTML, only as text.
+import { account, contactList, linkedinCode, tidy } from './contact.js';
 const $ = id => document.getElementById(id);
 const list = v => Array.isArray(v) ? v : [];
 const good = v => typeof v === 'number' || (typeof v === 'string' && v.trim() !== '' && !/^\s*\[[A-Z][^\]]*\]\s*$/.test(v)); // hides [ADD ...] placeholders
@@ -125,7 +126,7 @@ const figures = m => el('dl', 'figures', [[m.altitude + ' m', 'Maximum recorded 
 function projectRow(p) { const a = el('a', 'row', el('div', 'row-name', el('h3', '', p.name), good(p.category) && el('p', 'meta', p.category)), el('p', 'row-text', p.description || ''), status(p.status)); a.href = 'detail.html#' + encodeURIComponent(p.id); return a; }
 const pick = (o, keys) => keys.map(([k, t]) => { const b = bullets(o[k]); return b && el('div', '', el('h3', '', t), b); }).filter(Boolean);
 function home(d) {
-  const p = d.profile, e = p.education || {}, socials = Object.entries(p.socials || {}).map(([k, v]) => [k, safeUrl(v)]).filter(x => x[1]);
+  const p = d.profile, e = p.education || {}, socials = Object.entries(p.socials || {}).map(([k, v]) => [k, safeUrl(v)]).filter(x => x[1]).map(([k, v]) => [k, tidy(v)]);
   text('profile-name', p.name); if (good(p.title)) $('profile-title').replaceChildren(...p.title.split('|').map(t => el('span', '', t.trim()))); text('profile-intro', p.introduction); $('profile-education').replaceChildren(...[e.degree, e.college, e.years].filter(good).map(t => el('span', '', t)));
   add($('hero-actions'), link('Resume', p.resume), ...socials.filter(([k]) => /github|linkedin/i.test(k)).map(([k, v]) => link(k, v)));
   $('profile-bio').replaceChildren(...goodList(p.biography).map(t => el('p', '', t))); $('interests').replaceChildren(...goodList(p.interests).map(t => el('li', '', t))); $('strengths').replaceChildren(...goodList(p.strengths).map(t => el('li', '', t)));
@@ -152,8 +153,9 @@ function home(d) {
   $('skills-list').replaceChildren(...d.skills.flatMap(s => goodList(s.items).length ? [el('div', '', el('dt', '', s.title), el('dd', '', good(s.description) && el('p', 'skill-note', s.description), tags(s.items), posts(s.linkedin).length > 0 && el('p', 'entry-links', posts(s.linkedin)), media(s, s.title)))] : []));
   activity(d);
   // Contact
-  const cards = [good(p.email) && ['Email', 'mailto:' + p.email, p.email], good(p.phone) && ['Phone', 'tel:' + p.phone.replace(/[^+\d]/g, ''), p.phone], safeUrl(p.resume) && ['Resume', p.resume, 'Download'], ...socials.map(([k, v]) => [k, v, v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')])].filter(Boolean);
-  $('contact-links').replaceChildren(...cards.map(([k, v, t]) => { const a = v.startsWith('tel:') ? Object.assign(el('a', 'profile'), { href: v }) : link('', v, 'profile'); if (a) add(a, el('strong', '', k), el('span', '', t)); return a; }).filter(Boolean)); $('contact-lead').textContent = cards.length ? 'Open to internships, competitions, research and engineering teams.' : 'Contact links are not published yet.'; if (good(p.location)) $('contact-lead').textContent += ' Based in ' + p.location + '.';
+  const cards = [good(p.email) && ['Email', 'mailto:' + p.email.trim(), p.email.trim()], good(p.phone) && ['Phone', 'tel:' + p.phone.replace(/[^+\d]/g, ''), p.phone], safeUrl(p.resume) && ['Resume', safeUrl(p.resume), 'Open'], ...socials.map(([k, v]) => [k, v, account(v)])].filter(Boolean);
+  $('contact-links').replaceChildren(...contactList(cards)); const linkedin = socials.find(([k]) => /linkedin/i.test(k)); if (linkedin) linkedinCode(linkedin[1]).then(code => code && $('contact-qr').replaceChildren(code)).catch(() => { /* the link itself still works */ });
+  $('contact-lead').textContent = cards.length ? 'Open to internships, competitions, research and engineering teams.' : 'Contact links are not published yet.'; if (good(p.location)) $('contact-lead').textContent += ' Based in ' + p.location + '.';
   $('person-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: p.name, description: p.introduction, affiliation: { '@type': 'CollegeOrUniversity', name: e.college }, knowsAbout: goodList(p.interests), sameAs: socials.map(s => s[1]) });
 }
 function activity(d) {
