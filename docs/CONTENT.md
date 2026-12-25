@@ -2,13 +2,13 @@
 
 ## The easy way
 
-1. Run `python3 editor/admin.py` and open the admin address.
+1. Run `python3 editor/nirvaagi.py` and open the Nirvaagi address.
 2. Pick a section. Fields with a dashed border are still empty.
 3. Fill in what is true. Leave the rest. Empty fields never show on the website.
 4. Press **Save and publish locally**, then check the preview.
 5. Deploy. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
-The same editor is on the website as a hidden page. See [ADMIN.md](ADMIN.md).
+The same editor is on the website as a hidden page. See [NIRVAAGI.md](NIRVAAGI.md).
 
 Every record can have **Images**, **Videos** and **LinkedIn posts**. Rocketry events are under **Rocketry**, and email, phone, profile links and photos are under **Profile and contact**.
 
@@ -16,7 +16,7 @@ New records start hidden. Tick **Show this on the website** when one is ready.
 
 ## By hand
 
-Edit a file in `content/`, then run `python3 editor/admin.py --publish`.
+Edit a file in `content/`, then run `python3 editor/nirvaagi.py --publish`.
 
 | File | Holds |
 |---|---|
@@ -32,7 +32,7 @@ Edit a file in `content/`, then run `python3 editor/admin.py --publish`.
 ## Terminal and CTF arena
 
 - The About me terminal reads the normal profile, project and skill records. Update those and the terminal follows.
-- `content/arena.json` holds the wording of the puzzles, the hints, and the messages of the "Real or scam?" game. A `clue` must be copied exactly from its message, because the page marks it. Edit it in the admin under **CTF arena**.
+- `content/arena.json` holds the wording of the puzzles, the hints, and the messages of the "Real or scam?" game. A `clue` must be copied exactly from its message, because the page marks it. Edit it in Nirvaagi under **CTF arena**.
 - Keep each puzzle's `id`. The puzzle logic and its flag are in `dist/arena.js`, linked by that id.
 - A visitor's solved puzzles stay in their own browser. Nothing is sent or counted.
 - The arena is practice made for this site. Do not list it as a competition result.
@@ -53,7 +53,7 @@ The matrix rain and stars are in `dist/space.js`. Colours and strength are the `
 
 Each project page answers eight questions. A question is hidden until its field is filled.
 
-| Interview question | Field in the admin |
+| Interview question | Field in Nirvaagi |
 |---|---|
 | What problem did I solve? | The problem |
 | Why did I choose it? | Why I chose it |

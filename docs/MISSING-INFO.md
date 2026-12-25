@@ -1,6 +1,6 @@
 # Missing information
 
-Nothing below shows on the website until it is filled in. The admin shows a live count beside each section.
+Nothing below shows on the website until it is filled in. Nirvaagi shows a live count beside each section.
 
 ## Do these first
 

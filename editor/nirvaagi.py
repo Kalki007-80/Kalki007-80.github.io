@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Mission Control admin for this computer. It needs no account and works offline.
+"""Mission Control Nirvaagi (Tamil for administrator) for this computer. It needs no account and works offline.
 
-    python3 editor/admin.py            open the admin and a preview of the site
-    python3 editor/admin.py --publish  only rebuild dist/data from content/
+    python3 editor/nirvaagi.py            open Nirvaagi and a preview of the site
+    python3 editor/nirvaagi.py --publish  only rebuild dist/data from content/
 """
 import argparse, json, re, secrets, shutil, threading, time
 from functools import partial
@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlparse
 import publish as pub
 
 HERE = Path(__file__).resolve().parent
-SHARED = pub.ROOT / 'dist' / 'admin'  # the same editor screen the hidden page on the website uses
+SHARED = pub.ROOT / 'dist' / 'nirvaagi-files'  # the same editor screen the hidden page on the website uses
 UPLOADS, BACKUPS = pub.ROOT / 'dist' / 'assets' / 'uploads', HERE / 'backups'
 TOKEN, PORT = secrets.token_urlsafe(32), 8765
 MAX_BYTES = 40 * 1024 * 1024
@@ -132,7 +132,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path in ('/editor.js', '/editor.css'):
             return self.reply(200, (SHARED / url.path[1:]).read_bytes(), 'text/javascript' if url.path.endswith('js') else 'text/css')
         if not self.authorized():
-            return self.reply(403, {'error': 'Open the admin with the full address printed in your terminal'})
+            return self.reply(403, {'error': 'Open Nirvaagi with the full address printed in your terminal'})
         if url.path == '/api/templates':
             return self.reply(200, json.loads((SHARED / 'templates.json').read_text(encoding='utf8')))
         if url.path == '/api/missing':
@@ -175,6 +175,10 @@ class Preview(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
+    def translate_path(self, path):  # /nova opens nova.html, the same as on GitHub Pages
+        found = super().translate_path(path)
+        return found + '.html' if not Path(found).exists() and Path(found + '.html').is_file() else found
+
     def list_directory(self, path):  # a folder address shows nothing, the same as on GitHub Pages
         self.send_error(404)
 
@@ -191,7 +195,7 @@ if __name__ == '__main__':
     PORT = args.port
     preview = ThreadingHTTPServer(('127.0.0.1', PORT + 1), partial(Preview, directory=str(pub.ROOT / 'dist')))
     threading.Thread(target=preview.serve_forever, daemon=True).start()
-    print(f'Admin:   http://127.0.0.1:{PORT}/?token={TOKEN}\nPreview: http://127.0.0.1:{PORT + 1}/\nOnly this computer can open them. The admin address changes every time. Press Ctrl+C to stop.', flush=True)
+    print(f'Nirvaagi: http://127.0.0.1:{PORT}/?token={TOKEN}\nPreview:  http://127.0.0.1:{PORT + 1}/\nOnly this computer can open them. The Nirvaagi address changes every time. Press Ctrl+C to stop.', flush=True)
     try:
         ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
     except KeyboardInterrupt:

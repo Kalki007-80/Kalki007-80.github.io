@@ -1,5 +1,5 @@
 'use strict';
-// The editor screen. On a computer it talks to editor/admin.py. On the website it talks to GitHub through github.js.
+// The editor screen. On a computer it talks to editor/nirvaagi.py. On the website it talks to GitHub through github.js.
 const token = document.querySelector('meta[name="editor-token"]')?.content; if (token) history.replaceState(null, '', '/');
 const $ = id => document.getElementById(id), SECTIONS = { profile: 'Profile and contact', projects: 'Projects', achievements: 'Achievements', ctf: 'CTF records', activities: 'Activity and events', nova: 'Team NOVA', viyug: 'Rocketry, Team VIYUG', garage: 'KCT Garage', experience: 'Experience', skills: 'Skills', site: 'Site settings', arena: 'CTF arena' };
 const HOLD = /^\s*\[[A-Z][^\]]*\]\s*$/, FILES = ['photo', 'resume', 'image', 'darkImage', 'src', 'certificate', 'evidence', 'report'];

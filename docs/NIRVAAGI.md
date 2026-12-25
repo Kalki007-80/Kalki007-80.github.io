@@ -1,10 +1,10 @@
-# Admin and security
+# Nirvaagi and security
 
 There are two doors to the same editor. Both let you add projects, CTFs, experience, achievements, skills, activities, rocketry events, photos and contact details, with images, videos and LinkedIn posts.
 
 | | On your computer | Hidden page on the website |
 |---|---|---|
-| Open it | `python3 editor/admin.py` | type `admin` in the About me terminal, or open `/admin.html` |
+| Open it | `python3 editor/nirvaagi.py` | type `nirvaagi` in the About me terminal, or open `/nirvaagi` |
 | Works | right away, offline | after the site is in a GitHub repository |
 | Sign in | the one-time address in your terminal | a GitHub key for that one repository |
 | Saves to | the folder on your computer | GitHub, which then rebuilds the website |
@@ -12,7 +12,7 @@ There are two doors to the same editor. Both let you add projects, CTFs, experie
 
 ## The hidden page
 
-**The hidden address is not the lock.** Anyone who guesses `/admin.html` sees the sign-in box and nothing else. GitHub is the lock: without a key it accepts for this repository, nothing can be read or changed.
+**The hidden address is not the lock.** Anyone who guesses `/nirvaagi` sees the sign-in box and nothing else. GitHub is the lock: without a key it accepts for this repository, nothing can be read or changed.
 
 Make a key once:
 
@@ -27,7 +27,7 @@ Make a key once:
 - Do not use an old "classic" token. It would open all your repositories.
 - The private claude.ai preview blocks GitHub, so sign-in does not work there.
 
-## The admin on your computer
+## Nirvaagi on your computer
 
 - It listens on `127.0.0.1` only, so other devices cannot reach it. Each start makes a new random key.
 - It checks the `Host` and `Origin` of requests, so another website open in your browser cannot use it.
@@ -52,10 +52,11 @@ Make a key once:
 - Uploaded files that no public record uses are left out of the website at each build. They stay in the repository, and a public repository can be read by anyone, so hiding a record does not make it secret.
 - A folder address shows the "page does not exist" page, never a list of files.
 - The website does not show inside another website's page.
+- The address bar shows `/nova`, not `/nova.html`. This is for looks only. Addresses cannot be encrypted, because the browser must know where to ask. HTTPS already encrypts what travels between the visitor and the website.
 - Every page has a content security policy. The browser runs only the website's own scripts, so injected code does not run.
 - Everything you type is added as text, never as HTML.
 - Photos open in a viewer, not as a bare file. Their addresses are still public, because a browser must download a picture to show it. File names are random and carry no personal details. **Do not upload a picture that must stay private.**
-- The sign-in form switches itself off when another website shows the admin page inside its own page.
+- The sign-in form switches itself off when another website shows the Nirvaagi page inside its own page.
 
 ## Photo descriptions
 

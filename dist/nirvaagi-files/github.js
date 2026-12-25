@@ -1,5 +1,5 @@
 'use strict';
-// Sign-in and saving for the hidden admin page. The lock is GitHub itself, not the hidden address:
+// Sign-in and saving for the hidden Nirvaagi page. The lock is GitHub itself, not the hidden address:
 // without a key that GitHub accepts for this repository, nothing can be read or changed here.
 // The key stays in this tab's memory. It is never written to the site, to storage or to a log.
 const NAMES = ['profile', 'projects', 'achievements', 'ctf', 'activities', 'nova', 'viyug', 'garage', 'experience', 'skills', 'site', 'arena'];
@@ -7,14 +7,14 @@ const NAMES = ['profile', 'projects', 'achievements', 'ctf', 'activities', 'nova
   const at = id => document.getElementById(id), HOLDER = /^\s*\[[A-Z][^\]]*\]\s*$/, filled = v => typeof v === 'string' && v.trim() !== '' && !HOLDER.test(v), LISTS = ['projects', 'achievements', 'ctf', 'activities', 'experience', 'skills'];
   let key = '', repo = '', branch = '', idle; const shas = {}, cache = {}, waiting = new Map();
   async function gh(path, method = 'GET', body) {
-    let r; try { r = await fetch(`https://api.github.com/repos/${repo}${path}`, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, body: body && JSON.stringify(body) }); } catch { throw new Error('GitHub could not be reached from this page. Check your internet. The private preview link blocks it, so use the real website or the admin on your computer.'); }
+    let r; try { r = await fetch(`https://api.github.com/repos/${repo}${path}`, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, body: body && JSON.stringify(body) }); } catch { throw new Error('GitHub could not be reached from this page. Check your internet. The private preview link blocks it, so use the real website or Nirvaagi on your computer.'); }
     const j = await r.json().catch(() => ({})); if (r.ok) return j; const e = new Error(r.status === 401 ? 'GitHub did not accept this key. It may be wrong or expired.' : r.status === 403 ? 'This key is not allowed to do that. It needs Contents: Read and write for this repository.' : r.status === 404 ? 'Not found. Check the repository name, and that the key covers it.' : j.message || 'GitHub answered with error ' + r.status); e.status = r.status; throw e;
   }
   const base64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768)); return btoa(s); }, plain = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
   const file = (name, ref = branch) => gh(`/contents/content/${name}.json?ref=${encodeURIComponent(ref)}`);
   async function read(name) { const f = await file(name); shas[name] = f.sha; return cache[name] = JSON.parse(plain(f.content)); }
 
-  /* The same rules as editor/admin.py. The site's own build checks them again. */
+  /* The same rules as editor/nirvaagi.py. The site's own build checks them again. */
   const URLS = ['repo', 'demo', 'documentation', 'link', 'writeup', 'evidence', 'certificate', 'resume', 'photo', 'image', 'darkImage', 'src', 'report'];
   function url(v, where) { if (!filled(v)) return; const m = /^([a-z][a-z0-9+.-]*):/i.exec(v.trim()); if (m ? !['https', 'http', 'mailto'].includes(m[1].toLowerCase()) : v.startsWith('/') || v.includes('..') || v.includes('\\')) throw new Error(`${where}: use a full https:// link or an uploaded file`); }
   function fields(v, where) {
@@ -37,7 +37,7 @@ const NAMES = ['profile', 'projects', 'achievements', 'ctf', 'activities', 'nova
     files.forEach(([p]) => waiting.delete(p)); shas[name] = (await file(name, commit.sha)).sha; cache[name] = value; return { message: 'Saved to GitHub. The website updates after its next build, usually within a few minutes.' };
   }
   window.onlineApi = async (path, { method, body } = {}) => {
-    if (path === '/api/templates') return (await fetch('admin/templates.json')).json(); if (!key) throw new Error('Sign in first.');
+    if (path === '/api/templates') return (await fetch('nirvaagi-files/templates.json')).json(); if (!key) throw new Error('Sign in first.');
     if (path === '/api/missing') return NAMES.flatMap(n => [...missing(cache[n], n)]);
     if (path === '/api/upload') { const bytes = new Uint8Array(await body.arrayBuffer()), type = kind(bytes), id = [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join(''), p = `assets/uploads/${id}.${type}`; waiting.set(p, (await gh('/git/blobs', 'POST', { content: base64(bytes), encoding: 'base64' })).sha); return { path: p }; }
     const name = path.replace('/api/data/', ''); return method === 'POST' ? save(name, JSON.parse(body)) : structuredClone(await read(name));

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copies public GitHub activity into dist/data/github.json using the official REST API.
 
-Set the username in content/site.json (admin: Site settings). A token is optional and is
+Set the username in content/site.json (Nirvaagi: Site settings). A token is optional and is
 read only from the GITHUB_TOKEN environment variable. It is never written to a file.
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request

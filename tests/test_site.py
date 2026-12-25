@@ -5,13 +5,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'editor'), str(ROOT / 'tools')]
-import admin, publish as pub, sync_github
+import nirvaagi, publish as pub, sync_github
 
 
 class Content(unittest.TestCase):
     def test_every_section_is_valid(self):
         for name in pub.NAMES:
-            admin.validate(name, pub.read(name))
+            nirvaagi.validate(name, pub.read(name))
 
     def test_nothing_private_reaches_the_public_data(self):
         for name in pub.NAMES:
@@ -71,7 +71,7 @@ class Rules(unittest.TestCase):
         value = pub.read(name)
         change(value)
         with self.assertRaises(ValueError):
-            admin.validate(name, value)
+            nirvaagi.validate(name, value)
 
     def test_rejects_unsafe_or_wrong_values(self):
         self.bad('projects', lambda v: v[0].update(repo='javascript:alert(1)'))
@@ -84,10 +84,10 @@ class Rules(unittest.TestCase):
         self.bad('profile', lambda v: v['socials'].update(GitHub='somebody'))
 
     def test_upload_types(self):
-        self.assertEqual(admin.file_type(b'%PDF-1.7'), '.pdf')
+        self.assertEqual(nirvaagi.file_type(b'%PDF-1.7'), '.pdf')
         for raw in (b'<svg onload=alert(1)>', b'<html>', b'MZ\x90'):
             with self.assertRaises(ValueError):
-                admin.file_type(raw)
+                nirvaagi.file_type(raw)
 
 
 class Server(unittest.TestCase):
@@ -95,25 +95,25 @@ class Server(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         base = Path(cls.tmp.name)
-        cls.saved = (pub.CONTENT, pub.PUBLIC, admin.UPLOADS, admin.BACKUPS, admin.PORT)
+        cls.saved = (pub.CONTENT, pub.PUBLIC, nirvaagi.UPLOADS, nirvaagi.BACKUPS, nirvaagi.PORT)
         (base / 'content').mkdir()
         for name in pub.NAMES:
             pub.write_json(base / 'content' / f'{name}.json', pub.read(name))
-        pub.CONTENT, pub.PUBLIC, admin.UPLOADS, admin.BACKUPS = base / 'content', base / 'data', base / 'uploads', base / 'backups'
-        cls.server = ThreadingHTTPServer(('127.0.0.1', 0), admin.Handler)
-        admin.PORT = cls.server.server_port
+        pub.CONTENT, pub.PUBLIC, nirvaagi.UPLOADS, nirvaagi.BACKUPS = base / 'content', base / 'data', base / 'uploads', base / 'backups'
+        cls.server = ThreadingHTTPServer(('127.0.0.1', 0), nirvaagi.Handler)
+        nirvaagi.PORT = cls.server.server_port
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
 
     @classmethod
     def tearDownClass(cls):
         cls.server.shutdown(); cls.server.server_close()
-        pub.CONTENT, pub.PUBLIC, admin.UPLOADS, admin.BACKUPS, admin.PORT = cls.saved
+        pub.CONTENT, pub.PUBLIC, nirvaagi.UPLOADS, nirvaagi.BACKUPS, nirvaagi.PORT = cls.saved
         cls.tmp.cleanup()
 
     def call(self, method, path, body=None, **headers):
-        host = f'127.0.0.1:{admin.PORT}'
-        full = {'Host': host, 'X-Editor-Token': admin.TOKEN, 'Origin': 'http://' + host, **{k.replace('_', '-'): v for k, v in headers.items()}}
-        c = http.client.HTTPConnection('127.0.0.1', admin.PORT)
+        host = f'127.0.0.1:{nirvaagi.PORT}'
+        full = {'Host': host, 'X-Editor-Token': nirvaagi.TOKEN, 'Origin': 'http://' + host, **{k.replace('_', '-'): v for k, v in headers.items()}}
+        c = http.client.HTTPConnection('127.0.0.1', nirvaagi.PORT)
         c.request(method, path, body, full)
         r = c.getresponse()
         return r.status, r.read()
@@ -123,7 +123,7 @@ class Server(unittest.TestCase):
         self.assertEqual(self.call('GET', '/api/data/profile', Host='evil.example')[0], 403)
         self.assertEqual(self.call('POST', '/api/data/profile', '{}', Origin='https://evil.example')[0], 403)
         self.assertEqual(self.call('GET', '/?token=wrong', X_Editor_Token='')[0], 403)
-        self.assertEqual(self.call('GET', '/api/data/../../editor/admin')[0], 404)
+        self.assertEqual(self.call('GET', '/api/data/../../editor/nirvaagi')[0], 404)
 
     def test_save_publishes_and_hides(self):
         rows = json.loads(self.call('GET', '/api/data/achievements')[1])
@@ -131,7 +131,7 @@ class Server(unittest.TestCase):
         self.assertEqual(self.call('POST', '/api/data/achievements', json.dumps(rows))[0], 200)
         self.assertNotIn('Hidden record', (pub.PUBLIC / 'achievements.json').read_text())
         self.assertIn('Hidden record', (pub.CONTENT / 'achievements.json').read_text())
-        self.assertTrue(list(admin.BACKUPS.glob('achievements-*.json')))
+        self.assertTrue(list(nirvaagi.BACKUPS.glob('achievements-*.json')))
 
     def test_uploads(self):
         status, body = self.call('POST', '/api/upload', b'%PDF-1.7 test')

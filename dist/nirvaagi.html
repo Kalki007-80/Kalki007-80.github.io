@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Sign in</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="admin/editor.css"><script defer src="admin/github.js"></script><script defer src="admin/editor.js"></script></head>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="nirvaagi-files/editor.css"><script src="address.js"></script><script defer src="nirvaagi-files/github.js"></script><script defer src="nirvaagi-files/editor.js"></script></head>
 <body>
-<div id="gate"><form id="login"><h1>Mission Control admin</h1><p>Only someone with a GitHub key for this website can go further.</p>
+<div id="gate"><form id="login"><h1>Mission Control Nirvaagi</h1><p>Only someone with a GitHub key for this website can go further.</p>
 <div class="field"><label for="repo">Repository</label><input id="repo" name="username" autocomplete="username" placeholder="owner/name" spellcheck="false" autocapitalize="none" required></div>
 <div class="field"><label for="key">Access key</label><input id="key" name="password" type="password" autocomplete="current-password" required><small>Kept only in this tab. It is forgotten when you close or reload the page.</small></div>
 <div class="with"><button class="solid">Sign in</button><a class="exit" id="exit" href="index.html">Exit to the website</a></div><p id="login-status" role="status"></p>
 <details><summary>How to get a key</summary><ol><li>On GitHub, open Settings, Developer settings, Fine-grained tokens, and choose Generate new token.</li><li>Under Repository access, choose only this website's repository.</li><li>Under Permissions, set Contents to Read and write. Leave everything else alone.</li><li>Set an expiry date, create it, and save it in your password manager.</li></ol></details></form></div>
 <div id="desk" hidden>
-<header><h1>Mission Control admin</h1><div class="with"><a href="index.html" id="preview" target="_blank" rel="noopener">Open the website</a><button id="lock" type="button">Sign out</button></div></header>
+<header><h1>Mission Control Nirvaagi</h1><div class="with"><a href="index.html" id="preview" target="_blank" rel="noopener">Open the website</a><button id="lock" type="button">Sign out</button></div></header>
 <nav id="sections" aria-label="Sections"></nav>
 <div class="tools"><button id="save" class="solid" disabled>Save to the website</button><button id="add">Add record</button><button id="export">Export JSON</button><label class="file">Import JSON or CSV<input id="import" type="file" accept=".json,.csv"></label><p id="status" role="status"></p></div>
 <main><aside id="records" aria-label="Records"></aside><section id="form" aria-label="Edit"></section></main>

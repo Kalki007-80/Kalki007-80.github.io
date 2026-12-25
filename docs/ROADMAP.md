@@ -6,5 +6,5 @@
 4. Publish CTF write-ups and link them to their records.
 5. Switch on GitHub sync.
 6. Add the first KCT Garage and Team NOVA projects with photos.
-7. Put the source in a GitHub repository, so the hidden admin page can be used from any device.
+7. Put the source in a GitHub repository, so the hidden Nirvaagi page can be used from any device.
 8. Review the content every semester. Update project status honestly.
