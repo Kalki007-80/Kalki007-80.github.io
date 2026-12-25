@@ -1,0 +1,17 @@
+{
+  "id": "garage",
+  "name": "KCT Garage",
+  "introduction": "This page is for my hardware work at KCT Garage: electronics, embedded systems, prototypes and competition builds.",
+  "areas": [
+    "Electronics",
+    "Hardware experiments",
+    "Prototyping",
+    "Embedded systems",
+    "Engineering collaborations",
+    "Competition preparation"
+  ],
+  "projects": [],
+  "photos": [],
+  "documentation": "[ADD LINK]",
+  "published": true
+}

@@ -1,0 +1,47 @@
+# Admin and security
+
+There are two doors to the same editor. Both let you add projects, CTFs, experience, achievements, skills, activities, rocketry events, photos and contact details, with images, videos and LinkedIn posts.
+
+| | On your computer | Hidden page on the website |
+|---|---|---|
+| Open it | `python3 editor/admin.py` | type `admin` in the About me terminal, or open `/admin.html` |
+| Works | right away, offline | after the site is in a GitHub repository |
+| Sign in | the one-time address in your terminal | a GitHub key for that one repository |
+| Saves to | the folder on your computer | GitHub, which then rebuilds the website |
+| Good for | the first big fill | quick updates from a phone or another computer |
+
+## The hidden page
+
+**The hidden address is not the lock.** Anyone who guesses `/admin.html` sees the sign-in box and nothing else. GitHub is the lock: without a key it accepts for this repository, nothing can be read or changed.
+
+Make a key once:
+
+1. On GitHub, open **Settings > Developer settings > Fine-grained tokens > Generate new token**.
+2. Under **Repository access**, choose only the website's repository.
+3. Under **Permissions**, set **Contents** to **Read and write**. Leave the rest alone.
+4. Set an expiry date and create it. Save it in a password manager.
+
+- The key stays in the open tab only. Closing, reloading, or 30 minutes without use forgets it.
+- If you lose it or share it by mistake, delete it on the same GitHub page. It stops working at once.
+- Each save is one commit, so GitHub keeps every old version. If someone changed the same section meanwhile, the save is refused instead of overwriting it.
+- Do not use an old "classic" token. It would open all your repositories.
+- The private claude.ai preview blocks GitHub, so sign-in does not work there.
+
+## The admin on your computer
+
+- It listens on `127.0.0.1` only, so other devices cannot reach it. Each start makes a new random key.
+- It checks the `Host` and `Origin` of requests, so another website open in your browser cannot use it.
+- The last 30 versions of each file are kept in `editor/backups/`.
+
+## What both check
+
+- Links may only be `https`, `http` or `mailto`, or a file inside the site. LinkedIn posts must be real `linkedin.com` or `lnkd.in` links.
+- Uploads may be PDF, PNG, JPG, WebP, MP4 or WebM, up to 40 MB. The type is read from the file itself, not its name.
+- Images are redrawn before upload, which removes GPS location and camera details. **PDFs and videos are not changed**, so check them yourself.
+- For a video longer than a short clip, use YouTube and paste the link. It loads faster and does not fill the repository.
+
+## Remember
+
+- Everything in `dist/` is public after you deploy, even a file no page links to. Deleting a record does not delete its uploaded file. Remove unused files from `dist/assets/uploads/`.
+- If the source is in a **public** GitHub repository, people can read hidden records in `content/`, and old versions too. Use a private repository if that matters.
+- Never put passwords or API keys in any field. A phone number is optional and public.

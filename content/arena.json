@@ -1,0 +1,171 @@
+{
+  "title": "CTF arena",
+  "intro": "Eight small security puzzles, one for each category on my CTF page. Solve one and a bolt on the vault slides back.",
+  "note": "These are practice puzzles made for this website. Everything runs inside this page and no real system is touched. They are not part of my competition record.",
+  "vault_open": "All eight solved. The vault is open.",
+  "challenges": [
+    {
+      "id": "cookie-jar", "title": "Cookie jar", "category": "Web exploitation", "level": "Easy",
+      "brief": "This site remembers who you are with a cookie, and it believes whatever the cookie says. You are logged in as a guest. Get into the admin page.",
+      "hints": ["The cookie is not encrypted. The = signs at the end are a clue about how it was written.", "Decode it as Base64. You will find two fields.", "Change the role to admin, encode the text again, then send the request."],
+      "teaches": "Encoding is not protection. Anyone can read a Base64 cookie, change it and send it back.",
+      "defend": "Keep the role on the server and give the browser only a random session ID, or sign the cookie so that a change is detected.",
+      "tool": "Burp Suite does this on a real web test: it catches a request so you can edit it before it is sent."
+    },
+    {
+      "id": "broken-header", "title": "Broken header", "category": "Digital forensics", "level": "Easy",
+      "brief": "A picture was recovered from a damaged drive, but no viewer will open it. Only the first eight bytes are shown here. Two of them were overwritten with zeros. Repair the file and open it.",
+      "hints": ["Most file types begin with a fixed signature. Bytes 3 and 4 are still readable: 4E 47 spells NG.", "This is a PNG file. The letter P is 50 in hex, and it belongs just before NG.", "Every PNG starts with 89 50 4E 47 0D 0A 1A 0A."],
+      "teaches": "A file's type is decided by its first bytes, called magic bytes, and not by its name.",
+      "defend": "Check the signature of an uploaded file, not just its extension. In an investigation, always repair a copy and keep the original untouched.",
+      "tool": "CyberChef can show a file as hex and detect its type from the signature."
+    },
+    {
+      "id": "turning-wheel", "title": "Turning wheel", "category": "Cryptography", "level": "Easy",
+      "brief": "This message was locked with a Caesar cipher: every letter was moved forward by the same number of places. Turn the wheel until it reads as English.",
+      "hints": ["There are only 25 useful positions, so you can try them all.", "The flag always starts with the word flag. Which position turns the first four letters of the last part into that?"],
+      "teaches": "A cipher with only 25 keys has no real strength, because trying every key takes seconds. That is called brute force.",
+      "defend": "Use a modern algorithm such as AES with a long random key. AES-256 has far too many keys to try.",
+      "tool": "CyberChef has a ROT13 recipe with a movable amount that does the same job."
+    },
+    {
+      "id": "check-the-checker", "title": "Check the checker", "category": "Reverse engineering", "level": "Medium",
+      "brief": "You have the code that checks a licence key, but not the key. Read each rule and work out the six letters it accepts. A rule lights up when your key passes it.",
+      "hints": ["ord() gives the number of a character. ord('a') is 97, ord('b') is 98, and so on.", "0x4B is the capital letter K. XOR with 0x20 switches a letter between capital and small.", "The last letter is two places after the first one."],
+      "teaches": "If a program can check a secret, the person holding the program can work the secret out.",
+      "defend": "Do not hide secrets inside software you hand out. Check licences on a server, or use digital signatures.",
+      "tool": "Ghidra turns a compiled program back into readable code like this."
+    },
+    {
+      "id": "spill-the-buffer", "title": "Spill the buffer", "category": "Binary exploitation", "level": "Medium",
+      "brief": "This C program copies your text into 8 bytes of memory without checking its length. Right after those bytes sits the return address, which decides what runs next. Make the program jump to the function win() at 0x44434241.",
+      "hints": ["Type more than 8 letters and watch the return address change.", "Fill the 8 bytes with anything. The next 4 letters become the address.", "The computer stores the lowest byte first. 0x41 is A, 0x42 is B, 0x43 is C and 0x44 is D."],
+      "teaches": "Text that is too long spills into the memory beside it. If that memory holds an address, the sender can choose what the program runs.",
+      "defend": "Always limit the length, for example with fgets instead of gets. Stack canaries, non-executable memory and random addresses make an attack harder.",
+      "tool": "Ghidra shows the size of the buffer and the address of each function."
+    },
+    {
+      "id": "quiet-exfiltration", "title": "Quiet exfiltration", "category": "Network security", "level": "Medium",
+      "brief": "Something on this network is leaking a file, and the firewall never noticed. Find the strange packets in this capture, collect their data in order and decode it.",
+      "hints": ["Most firewalls let DNS through. Type dns in the filter.", "Normal names are readable words. Four of these names are not.", "The strange part of each name is hex. Add all four to the tray in time order."],
+      "teaches": "Data can leave through a protocol nobody watches. Hiding it in DNS names is called DNS tunnelling.",
+      "defend": "Send all DNS through one resolver, log it, and alert on long random-looking names or many lookups of one domain.",
+      "tool": "Wireshark and TShark can filter a real capture in the same way, with the filter dns.qry.name."
+    },
+    {
+      "id": "locked-drawer", "title": "Locked drawer", "category": "Linux", "level": "Easy",
+      "brief": "The flag is somewhere in this home folder. It is hidden, and its owner removed every permission from it. You are the owner. Use the shell to find it, unlock it and read it.",
+      "hints": ["Names that start with a dot are hidden. Try ls -a.", "Go into the hidden folder with cd, then use ls -l to see the permissions.", "chmod u+r key.txt lets the owner read the file."],
+      "teaches": "A leading dot only hides a file from a normal listing. Permissions decide who can open it, and the owner can always change them.",
+      "defend": "Give each file the fewest permissions that work, and do not treat a hidden name as security.",
+      "tool": "These are real Linux commands. They work the same way in Kali Linux."
+    },
+    {
+      "id": "follow-the-signal", "title": "Follow the signal", "category": "Miscellaneous", "level": "Easy",
+      "brief": "A message arrived as plain numbers. Every pair is one character written in hexadecimal. Turn it back into text.",
+      "hints": ["Look up each pair in the ASCII table. 66 is the letter f.", "7B is an opening curly bracket, 7D is a closing one and 5F is an underscore."],
+      "teaches": "Text, pictures and programs are all stored as numbers. Hex is just a short way to write those numbers.",
+      "defend": "Nothing to defend here. Reading hex is the base skill for forensics, networks and reverse engineering.",
+      "tool": "CyberChef decodes this with its From Hex recipe."
+    }
+  ],
+  "scam_game": {
+    "title": "Real or scam?",
+    "intro": "Ten messages, like the ones on your phone. Read each one and decide. There is no timer and you need no technical knowledge.",
+    "signs": [
+      "It rushes or scares you",
+      "It asks for a code, a PIN or a password",
+      "It asks you to pay before you get something",
+      "It gives you a link or number you did not ask for"
+    ],
+    "help": "If a scam has already taken money in India, call 1930 or report it at cybercrime.gov.in as soon as you can.",
+    "messages": [
+      {
+        "before": "You have a savings account.",
+        "type": "SMS",
+        "from": "Unknown number",
+        "text": "Dear customer, your bank account will be blocked today. Update your KYC here: mybank-kyc.example",
+        "clue": "will be blocked today",
+        "scam": true,
+        "why": "It rushes and scares you so you tap the link. Banks do not ask for KYC through an SMS link. Open the bank's own app or visit the branch."
+      },
+      {
+        "before": "You are logging in to the shopping app right now.",
+        "type": "SMS",
+        "from": "Shopping app",
+        "text": "123456 is your login code. Do not share it with anyone.",
+        "scam": false,
+        "why": "You asked for this code yourself, and it tells you not to share it. Type it only in the app you are using."
+      },
+      {
+        "before": "A code has just arrived on your phone by SMS.",
+        "type": "Phone call",
+        "from": "Someone from \"your bank\"",
+        "text": "We stopped a wrong payment on your account. Please read me the code we just sent you.",
+        "clue": "read me the code",
+        "scam": true,
+        "why": "Nobody honest needs your code, not even the bank. The caller is trying to log in as you and only the code is missing."
+      },
+      {
+        "before": "You pay for snacks with UPI most days.",
+        "type": "Payment request",
+        "from": "Cashback offer",
+        "text": "You won 5,000 rupees cashback! Enter your UPI PIN to receive the money.",
+        "clue": "Enter your UPI PIN to receive",
+        "scam": true,
+        "why": "You never need a PIN to receive money. A UPI PIN is only for paying, so this would take money from you."
+      },
+      {
+        "before": "You borrowed a book two weeks ago.",
+        "type": "Email",
+        "from": "College library",
+        "text": "Your book is due on Friday. You can renew it at the library desk.",
+        "scam": false,
+        "why": "It matches something you did, and it does not ask for money, a password or a click."
+      },
+      {
+        "before": "You are looking for a part-time job.",
+        "type": "Chat message",
+        "from": "Unknown number",
+        "text": "Work from home and earn 8,000 rupees a day! Pay 499 rupees to register.",
+        "clue": "Pay 499 rupees to register",
+        "scam": true,
+        "why": "A real job pays you. If you must pay first to start earning, it is a scam."
+      },
+      {
+        "before": "You have not spoken to this friend for a few months.",
+        "type": "Chat message",
+        "from": "New number, a friend's photo",
+        "text": "Hi, this is my new number. I am in trouble, please send 3,000 rupees now. I can't talk.",
+        "clue": "I can't talk",
+        "scam": true,
+        "why": "Anyone can copy a photo. Call your friend on the old number you already have before you send anything."
+      },
+      {
+        "before": "You ordered shoes and paid for them yesterday.",
+        "type": "SMS",
+        "from": "Delivery service",
+        "text": "Your order arrives today between 2 and 4 pm. There is nothing to pay.",
+        "scam": false,
+        "why": "You are expecting it, and it wants nothing from you. A fake one would ask for a small fee or a click."
+      },
+      {
+        "before": "You are reading the news on a website.",
+        "type": "Pop-up on a website",
+        "from": "\"Security alert\"",
+        "text": "Your computer has 5 viruses! Call this number now to fix it.",
+        "clue": "Call this number now",
+        "scam": true,
+        "why": "A website cannot scan your computer. The people on that number ask for money or control of your computer. Just close the tab."
+      },
+      {
+        "before": "You signed in on your new phone a minute ago.",
+        "type": "Email",
+        "from": "Your email service",
+        "text": "New sign-in on your phone. If this was you, there is nothing to do.",
+        "scam": false,
+        "why": "It describes what you just did and asks for nothing. If it was not you, open the app yourself and change your password."
+      }
+    ]
+  }
+}

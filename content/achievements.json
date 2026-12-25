@@ -1,0 +1,34 @@
+[
+  {
+    "id": "namma",
+    "title": "NAMMA CTF – Escape the Matrix",
+    "result": "Runner-up",
+    "organization": "NAMMA CTF",
+    "date": "[ADD DATE]",
+    "category": "CTF",
+    "scope": "Team",
+    "description": "Second place, competing as team Kodi enga-nu theriyuma#.",
+    "role": "[ADD YOUR ROLE]",
+    "verification": "Self-reported",
+    "evidence": "[ADD EVIDENCE]",
+    "certificate": "[ADD CERTIFICATE]",
+    "link": "nova.html",
+    "published": true
+  },
+  {
+    "id": "viyug-flight",
+    "title": "Model rocket flight to a recorded 199 m",
+    "result": "199 m",
+    "organization": "Team VIYUG",
+    "date": "2026-12-22",
+    "category": "Engineering",
+    "scope": "Team",
+    "description": "Flew a telemetry payload and documented the results and faults in a seven page post-launch review.",
+    "role": "[ADD YOUR ROLE]",
+    "verification": "Document on file",
+    "evidence": "assets/viyug-report.pdf",
+    "certificate": "",
+    "link": "viyug.html",
+    "published": true
+  }
+]

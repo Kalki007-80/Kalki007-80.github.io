@@ -1,0 +1,14 @@
+{
+  "id": "nova",
+  "name": "Team NOVA",
+  "organization": "iQube",
+  "introduction": "Team NOVA is my team at iQube. This page records what the team does together, and keeps my own part separate from the team's results.",
+  "competitions": [
+    {
+      "title": "NAMMA CTF – Escape the Matrix",
+      "team": "Kodi enga-nu theriyuma#",
+      "result": "Runner-up (second place)",
+      "scope": "Team achievement"
+    }
+  ]
+}

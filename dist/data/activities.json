@@ -1,0 +1,12 @@
+[
+  {
+    "id": "flight-review",
+    "date": "2026-12-22",
+    "title": "Team VIYUG post-launch review",
+    "description": "Reviewed the flight telemetry and documented six faults to fix before the next launch.",
+    "category": "Team VIYUG",
+    "source": "Post-launch technical review",
+    "verification": "Document on file",
+    "link": "viyug.html"
+  }
+]

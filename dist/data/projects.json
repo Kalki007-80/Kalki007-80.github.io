@@ -1,0 +1,85 @@
+[
+  {
+    "id": "trace",
+    "name": "TRACE",
+    "subtitle": "Traffic Reconstruction and Analysis for Cyber Evidence",
+    "category": "Cybersecurity",
+    "status": "In development",
+    "featured": true,
+    "description": "An offline interactive network investigation system that analyses packet captures, reconstructs communication events and answers natural-language questions using actual packet-level evidence.",
+    "problem": "Packet captures contain detailed evidence but can be difficult for learners to interpret.",
+    "solution": "Use TShark and offline analysis to organize evidence, identify patterns and explain findings with traceable references.",
+    "technologies": [
+      "Python",
+      "TShark",
+      "SQLite",
+      "TF-IDF",
+      "Rule-based analysis"
+    ],
+    "features": [
+      "PCAP and PCAPNG analysis, plus supported text logs",
+      "Network and communication reconstruction",
+      "Client and server identification",
+      "IP address, port and file activity summaries",
+      "Event timeline",
+      "Rules that flag suspicious patterns",
+      "Plain-English questions with links to the evidence",
+      "Reports in TXT, JSON and HTML",
+      "Runs fully offline"
+    ],
+    "planned": [
+      "Evaluate trained classifiers on independent real-world data",
+      "Extend Windows and Linux evidence coverage",
+      "Improve model explainability and 3D investigation interface"
+    ],
+    "workflow": [
+      "Load a packet capture or log",
+      "TShark and the parser extract each event",
+      "Events are stored in SQLite with their source packet",
+      "Rules and question matching find relevant events",
+      "The answer or report points back to the packets"
+    ],
+    "architecture": [
+      "Capture or log",
+      "TShark and parser",
+      "SQLite evidence store",
+      "Rules and question matching",
+      "Evidence-linked report"
+    ],
+    "lessons": "Separate an observation from an inference. A suspicious pattern is not proof of an attack; encrypted payloads and missing context limit conclusions.",
+    "image": "assets/trace-concept.webp",
+    "darkImage": "assets/trace-dark-concept.webp",
+    "imageLabel": "Interface design concept, not a screenshot of the running tool"
+  },
+  {
+    "id": "campusloop",
+    "name": "CampusLoop",
+    "category": "Database engineering",
+    "status": "Planning",
+    "featured": false,
+    "description": "Campus second-hand marketplace and lost-and-found database concept.",
+    "problem": "Campus buyers, sellers and students reporting lost property need structured, searchable records.",
+    "solution": "Design a MySQL schema with clear relationships, keys and queries for listings, transactions and lost-and-found records.",
+    "technologies": [
+      "MySQL",
+      "DBMS",
+      "ER modeling"
+    ],
+    "lessons": "Model constraints and transaction states before building the interface."
+  },
+  {
+    "id": "ner-connect",
+    "name": "NER-CONNECT",
+    "category": "Disaster intelligence",
+    "status": "Hackathon concept",
+    "featured": false,
+    "description": "AI-assisted logistics and disaster intelligence concept for Northeast India.",
+    "problem": "Floods, landslides and road closures disrupt essential supply routes.",
+    "solution": "Proposed integration of hazard information, community verification, supply planning and low-connectivity alerts.",
+    "technologies": [
+      "AI/ML",
+      "Geospatial data",
+      "Logistics"
+    ]
+  }
+]

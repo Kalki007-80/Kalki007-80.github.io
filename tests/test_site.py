@@ -1,0 +1,139 @@
+"""Run with: python3 -m unittest discover -s tests"""
+import http.client, importlib, json, re, sys, tempfile, threading, unittest
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'editor'), str(ROOT / 'tools')]
+import admin, publish as pub, sync_github
+
+
+class Content(unittest.TestCase):
+    def test_every_section_is_valid(self):
+        for name in pub.NAMES:
+            admin.validate(name, pub.read(name))
+
+    def test_nothing_private_reaches_the_public_data(self):
+        for name in pub.NAMES:
+            text = json.dumps(pub.clean(pub.read(name)), ensure_ascii=False)
+            self.assertNotRegex(text, r'\[(ADD|UPLOAD)[^\]]*\]')
+            self.assertNotRegex(text, r'"(_\w+|published)":')
+
+    def test_clean(self):
+        got = pub.clean({'a': '[ADD LINK]', '_b': 'x', 'c': [{'n': 1, 'published': False}, {'n': 0, 'published': True}], 'd': [], 'e': [[84.4, 0]]})
+        self.assertEqual(got, {'c': [{'n': 0}], 'e': [[84.4, 0]]})
+
+    def test_flight_numbers_match_the_report(self):
+        m = pub.read('viyug')['metrics']
+        self.assertEqual((m['altitude'], m['velocity'], m['received'], m['total'], m['percent'], m['date']), (199.0, 32.6, 399, 432, 92.4, '2026-12-22'))
+        self.assertEqual(round(100 * m['received'] / m['total'], 1), m['percent'])
+
+    def test_local_files_exist(self):
+        for page in (ROOT / 'dist').glob('*.html'):
+            for ref in re.findall(r'(?:src|href)="([^"#?:]+)', page.read_text(encoding='utf8')):
+                self.assertTrue((ROOT / 'dist' / ref).exists(), f'{page.name}: {ref}')
+        for name in pub.NAMES:
+            for ref in re.findall(r'"(assets/[^"]+)"', json.dumps(pub.read(name))):
+                self.assertTrue((ROOT / 'dist' / ref).exists(), ref)
+
+    def test_section_links_exist(self):
+        ids = {p.name: set(re.findall(r'id="([^"]+)"', p.read_text(encoding='utf8'))) for p in (ROOT / 'dist').glob('*.html')}
+        for page in (ROOT / 'dist').glob('*.html'):
+            for file, ref in re.findall(r'href="([a-z]+\.html)?#([^"]+)"', page.read_text(encoding='utf8')):
+                if file != 'detail.html':
+                    self.assertIn(ref, ids[file or page.name], f'{page.name} links to {file}#{ref}')
+
+    def test_arena_content_is_complete(self):
+        arena, site = pub.read('arena'), pub.read('site')
+        self.assertEqual([c['category'] for c in arena['challenges']], site['ctf_categories'])
+        for c in arena['challenges']:
+            self.assertTrue(c['hints'] and c['brief'] and c['teaches'] and c['defend'], c['id'])
+            self.assertNotIn('flag{' + c['id'], json.dumps(c))
+        self.assertTrue(all(m['why'] and isinstance(m['scam'], bool) and m.get('clue', '') in m['text'] for m in arena['scam_game']['messages']))
+
+
+class Rules(unittest.TestCase):
+    def bad(self, name, change):
+        value = pub.read(name)
+        change(value)
+        with self.assertRaises(ValueError):
+            admin.validate(name, value)
+
+    def test_rejects_unsafe_or_wrong_values(self):
+        self.bad('projects', lambda v: v[0].update(repo='javascript:alert(1)'))
+        self.bad('projects', lambda v: v[0].update(image='../secret.png'))
+        self.bad('projects', lambda v: v[0].update(id='Bad Id'))
+        self.bad('projects', lambda v: v[0].update(id='nova'))
+        self.bad('projects', lambda v: v[1].update(id=v[0]['id']))
+        self.bad('achievements', lambda v: v[0].update(date='22/12/2026'))
+        self.bad('achievements', lambda v: v[0].update(verification='Document on file', evidence='', certificate='', link=''))
+        self.bad('profile', lambda v: v['socials'].update(GitHub='somebody'))
+
+    def test_upload_types(self):
+        self.assertEqual(admin.file_type(b'%PDF-1.7'), '.pdf')
+        for raw in (b'<svg onload=alert(1)>', b'<html>', b'MZ\x90'):
+            with self.assertRaises(ValueError):
+                admin.file_type(raw)
+
+
+class Server(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        base = Path(cls.tmp.name)
+        cls.saved = (pub.CONTENT, pub.PUBLIC, admin.UPLOADS, admin.BACKUPS, admin.PORT)
+        (base / 'content').mkdir()
+        for name in pub.NAMES:
+            pub.write_json(base / 'content' / f'{name}.json', pub.read(name))
+        pub.CONTENT, pub.PUBLIC, admin.UPLOADS, admin.BACKUPS = base / 'content', base / 'data', base / 'uploads', base / 'backups'
+        cls.server = ThreadingHTTPServer(('127.0.0.1', 0), admin.Handler)
+        admin.PORT = cls.server.server_port
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown(); cls.server.server_close()
+        pub.CONTENT, pub.PUBLIC, admin.UPLOADS, admin.BACKUPS, admin.PORT = cls.saved
+        cls.tmp.cleanup()
+
+    def call(self, method, path, body=None, **headers):
+        host = f'127.0.0.1:{admin.PORT}'
+        full = {'Host': host, 'X-Editor-Token': admin.TOKEN, 'Origin': 'http://' + host, **{k.replace('_', '-'): v for k, v in headers.items()}}
+        c = http.client.HTTPConnection('127.0.0.1', admin.PORT)
+        c.request(method, path, body, full)
+        r = c.getresponse()
+        return r.status, r.read()
+
+    def test_access_is_refused_without_the_right_headers(self):
+        self.assertEqual(self.call('GET', '/api/data/profile', X_Editor_Token='wrong')[0], 403)
+        self.assertEqual(self.call('GET', '/api/data/profile', Host='evil.example')[0], 403)
+        self.assertEqual(self.call('POST', '/api/data/profile', '{}', Origin='https://evil.example')[0], 403)
+        self.assertEqual(self.call('GET', '/?token=wrong', X_Editor_Token='')[0], 403)
+        self.assertEqual(self.call('GET', '/api/data/../../editor/admin')[0], 404)
+
+    def test_save_publishes_and_hides(self):
+        rows = json.loads(self.call('GET', '/api/data/achievements')[1])
+        rows.append({**rows[0], 'id': 'hidden-one', 'title': 'Hidden record', 'published': False})
+        self.assertEqual(self.call('POST', '/api/data/achievements', json.dumps(rows))[0], 200)
+        self.assertNotIn('Hidden record', (pub.PUBLIC / 'achievements.json').read_text())
+        self.assertIn('Hidden record', (pub.CONTENT / 'achievements.json').read_text())
+        self.assertTrue(list(admin.BACKUPS.glob('achievements-*.json')))
+
+    def test_uploads(self):
+        status, body = self.call('POST', '/api/upload', b'%PDF-1.7 test')
+        self.assertEqual(status, 200)
+        self.assertRegex(json.loads(body)['path'], r'^assets/uploads/[0-9a-f]{16}\.pdf$')
+        self.assertEqual(self.call('POST', '/api/upload', b'<script>alert(1)</script>')[0], 400)
+
+
+class GitHubSync(unittest.TestCase):
+    def test_only_public_facts(self):
+        repos = [{'name': 'trace', 'created_at': '2026-11-02T10:00:00Z', 'html_url': 'https://github.com/x/trace', 'fork': False}, {'name': 'copy', 'created_at': '2026-11-03T10:00:00Z', 'html_url': 'u', 'fork': True}]
+        push = {'type': 'PushEvent', 'created_at': '2026-12-01T09:00:00Z', 'repo': {'name': 'x/trace'}, 'payload': {}}
+        items = sync_github.to_items(repos, [push, push, {**push, 'type': 'WatchEvent'}])
+        self.assertEqual([i['title'] for i in items], ['Pushed code to trace', 'New repository: trace'])
+        self.assertEqual(items[0]['description'], '2 pushes that day.')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,26 @@
+// TRACE-inspired network map: four zones around one host. Every device is illustrative.
+import * as THREE from 'three';
+import { canvasTexture, ground, tube } from './kit.js';
+
+export function buildNetwork(themed) {
+  const root = new THREE.Group(), g0 = ground(themed, { radius: 34, cell: 2.4, rings: 5 }); g0.position.y = -.02; root.add(g0);
+  const face = canvasTexture(256, 384, (c, w, h) => { c.fillStyle = '#16233f'; c.fillRect(0, 0, w, h); for (let i = 0; i < 6; i++) { const y = 18 + i * 60; c.fillStyle = '#22355e'; c.fillRect(16, y, w - 32, 48); c.fillStyle = '#4db8ff'; c.fillRect(110, y + 10, 112, 8); c.fillStyle = '#2c7be8'; c.fillRect(110, y + 26, 74 + (i * 37) % 38, 8); c.fillStyle = i % 3 ? '#42e6b5' : '#ffb347'; c.beginPath(); c.arc(38, y + 24, 7, 0, 7); c.fill(); c.fillStyle = '#4db8ff'; c.beginPath(); c.arc(64, y + 24, 7, 0, 7); c.fill(); } });
+  const screen = canvasTexture(256, 160, (c, w, h) => { const l = c.createLinearGradient(0, 0, w, h); l.addColorStop(0, '#0e3f9e'); l.addColorStop(1, '#35b6f2'); c.fillStyle = l; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 5; c.beginPath(); [[14, 110], [50, 96], [80, 118], [112, 50], [140, 92], [176, 72], [208, 98], [242, 40]].forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); });
+  const shell = new THREE.MeshStandardMaterial({ roughness: .38, metalness: .35 }); themed.on((p, d) => shell.color.set(d ? '#3a4e78' : '#b4c4df'));
+  const fm = new THREE.MeshStandardMaterial({ map: face, emissiveMap: face, emissive: '#ffffff', emissiveIntensity: .55, roughness: .4 }), sm = new THREE.MeshBasicMaterial({ map: screen }), trim = new THREE.MeshBasicMaterial(); themed.mat(trim, 'cyan');
+  const M = (g, m, x = 0, y = 0, z = 0) => { const k = new THREE.Mesh(g, m); k.position.set(x, y, z); return k; };
+  const server = s => { const g = new THREE.Group(); g.add(M(new THREE.BoxGeometry(1, 1.55, .95), shell, 0, .78)); g.add(M(new THREE.PlaneGeometry(.88, 1.4), fm, 0, .78, .478)); g.scale.setScalar(s); return g; };
+  const laptop = () => { const g = new THREE.Group(); g.add(M(new THREE.BoxGeometry(1.15, .06, .78), shell, 0, .04)); const l = new THREE.Group(); l.position.set(0, .06, -.38); l.rotation.x = -.28; l.add(M(new THREE.BoxGeometry(1.15, .78, .04), shell, 0, .39)); l.add(M(new THREE.PlaneGeometry(1.05, .68), sm, 0, .39, .024)); g.add(l); return g; };
+  const db = () => { const g = new THREE.Group(); for (let i = 0; i < 3; i++) { g.add(M(new THREE.CylinderGeometry(.48, .48, .34, 40), shell, 0, .2 + i * .42)); g.add(M(new THREE.CylinderGeometry(.485, .485, .05, 40), trim, 0, .4 + i * .42)); } return g; };
+  const plinth = (r, h, key, y = h / 2) => { const g = new THREE.Group(), gm = new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .55, roughness: .15, metalness: .05, clearcoat: 1 }); themed.mat(gm, 'glass'); g.add(M(new THREE.CylinderGeometry(r, r * 1.01, h, 72), gm, 0, y)); const em = new THREE.MeshBasicMaterial({ transparent: true, opacity: .95 }); themed.mat(em, key); for (const [yy, t] of [[y + h / 2, .035], [y - h / 2, .02]]) { const e = M(new THREE.TorusGeometry(r, t, 8, 96), em, 0, yy); e.rotation.x = Math.PI / 2; g.add(e); } return g; };
+  const zones = [['Corporate LAN', -8.2, -4.4, 'cyan', [laptop, laptop, () => server(.8)]], ['DMZ', 8.2, -4.4, 'violet', [() => server(.8), () => server(.8), db]], ['Internal services', -8.4, 5.2, 'violet', [() => server(.8), db, laptop]], ['External', 8.4, 5.2, 'cyan', [laptop, laptop, () => server(.8)]]];
+  const labels = [], links = [];
+  root.add(plinth(3.1, .34, 'blue'), plinth(2.3, .34, 'cyan', .5)); const main = server(2.1); main.position.y = .68; root.add(main);
+  zones.forEach(([name, x, z, key, kit], i) => { const g = plinth(3.7, .4, key); g.position.set(x, 0, z); g.scale.z = .72; root.add(g); kit.forEach((k, j) => { const d = k(); d.position.set(x + (j - 1) * 2.05, .4, z + (j === 1 ? .55 : -.25)); d.rotation.y = -x * .035; root.add(d); });
+    const a = new THREE.Object3D(); a.position.set(x, 2.55, z - .6); root.add(a); labels.push({ o: a, text: name });
+    const s = new THREE.Vector3(x * .62, .75, z * .66), e = new THREE.Vector3(x * .2, 1.1, z * .28), c = new THREE.QuadraticBezierCurve3(s, s.clone().add(e).multiplyScalar(.5).setY(3.1), e), inferred = i === 3, m = new THREE.MeshBasicMaterial(); themed.mat(m, inferred ? 'amber' : 'cyan');
+    if (inferred) for (let k = 0; k < 13; k++) { const q = new THREE.QuadraticBezierCurve3(c.getPoint(k / 13), c.getPoint((k + .3) / 13), c.getPoint((k + .58) / 13)); root.add(tube(q, .05, m, 4)); } else root.add(tube(c, .045, m, 60));
+    const pk = []; for (let k = 0; k < 3; k++) { const p = new THREE.Mesh(new THREE.SphereGeometry(.12, 14, 10), m); root.add(p); pk.push(p); } links.push({ c, pk, ph: i * .21, dir: i % 2 });
+    if (i === 3 || i === 0) { const l = new THREE.Object3D(); l.position.copy(c.getPoint(.5)).y += .55; root.add(l); labels.push({ o: l, text: inferred ? 'Inferred link' : 'Observed link', kind: inferred ? 'inferred' : 'observed' }); } });
+  return { root, labels, tick: t => { g0.material.uniforms.uTime.value = t; links.forEach(({ c, pk, ph, dir }) => pk.forEach((p, k) => { const v = (t * .13 + ph + k / 3) % 1; c.getPoint(dir ? 1 - v : v, p.position); })); } };
+}

@@ -1,0 +1,307 @@
+{
+  "id": "viyug",
+  "name": "Team VIYUG",
+  "subtitle": "Telemetry and model rocketry",
+  "introduction": "Team VIYUG builds model rockets that report back by radio while they fly. On 22 December 2026 one of them climbed to a recorded 199 m. This page shows what the data proves, and what it doesn't.",
+  "work": [
+    "Telemetry engineering",
+    "Embedded systems",
+    "Sensor integration",
+    "Ground station",
+    "Flight data analysis",
+    "Hardware integration",
+    "Engineering documentation"
+  ],
+  "metrics": {
+    "altitude": 199.0,
+    "velocity": 32.6,
+    "received": 399,
+    "total": 432,
+    "percent": 92.4,
+    "date": "2026-12-22",
+    "liftoff": 84.6,
+    "last": 93.37,
+    "before_received": 391,
+    "before_total": 391
+  },
+  "architecture": [
+    {
+      "name": "Sensors",
+      "detail": "BMP280 for air pressure and height, ADXL345 for acceleration"
+    },
+    {
+      "name": "ESP32",
+      "detail": "Reads the sensors about five times a second and builds each packet"
+    },
+    {
+      "name": "LoRa 433 MHz",
+      "detail": "Sends packets to the ground with low power and long range"
+    },
+    {
+      "name": "Ground station",
+      "detail": "Receives, decodes and scores the signal of every packet"
+    },
+    {
+      "name": "Dashboard and CSV log",
+      "detail": "Plots the flight live and saves it for review"
+    }
+  ],
+  "components": [
+    {
+      "id": "nose",
+      "name": "Nose cone",
+      "role": "Cuts through the air and covers the electronics."
+    },
+    {
+      "id": "esp32",
+      "name": "ESP32",
+      "role": "The microcontroller. It reads every sensor and builds the telemetry packets.",
+      "result": "About every 5 s a packet arrived with altitude 0 and blank velocity. 18 of these were logged."
+    },
+    {
+      "id": "bmp280",
+      "name": "BMP280",
+      "role": "Measures air pressure, which is converted to height above the launch point.",
+      "result": "Ground readings stayed between −1.0 and 0 m, apart from the periodic zero packets."
+    },
+    {
+      "id": "adxl345",
+      "name": "ADXL345",
+      "role": "Measures acceleration on three axes.",
+      "result": "Read about 35 m/s² while sitting still, where 9.8 is expected. It needs calibration."
+    },
+    {
+      "id": "lora",
+      "name": "LoRa radio",
+      "role": "Sends telemetry to the ground on 433 MHz.",
+      "result": "Still decoded packets at −96 dBm, but 33 were lost, 31 of them in one gap."
+    },
+    {
+      "id": "sd",
+      "name": "SD card",
+      "role": "Should keep a backup copy of the flight on board.",
+      "result": "Reported SD FAIL, so there may be no backup of the missing data."
+    },
+    {
+      "id": "servo",
+      "name": "Parachute servo",
+      "role": "Releases the parachute near the highest point.",
+      "result": "A DEPLOYED event was received, but the servo card read LOCKED. Deployment is not confirmed."
+    }
+  ],
+  "charts": [
+    {
+      "id": "altitude",
+      "name": "Altitude",
+      "unit": "m",
+      "max": 220,
+      "min": 0,
+      "points": [
+        [
+          84.4,
+          0
+        ],
+        [
+          85.0,
+          1.9
+        ],
+        [
+          86.0,
+          35.1
+        ],
+        [
+          92.4,
+          197.1
+        ],
+        [
+          93.37,
+          187.0
+        ]
+      ],
+      "mark": {
+        "value": 199,
+        "label": "199 m, highest value held on board"
+      },
+      "note": "Height above the launch point, worked out from air pressure. The rocket was still 187 m up when the log stopped."
+    },
+    {
+      "id": "velocity",
+      "name": "Vertical velocity",
+      "unit": "m/s",
+      "max": 40,
+      "min": -15,
+      "points": [
+        [
+          84.4,
+          0
+        ],
+        [
+          86.0,
+          32.6
+        ],
+        [
+          93.37,
+          -9.4
+        ]
+      ],
+      "note": "The peak of 32.6 m/s was logged between 85.0 and 86.0 s. It is drawn at 86.0 s because the report gives no exact time. Below zero means falling."
+    },
+    {
+      "id": "acceleration",
+      "name": "Acceleration",
+      "unit": "m/s²",
+      "max": 100,
+      "min": 0,
+      "points": [
+        [
+          84.4,
+          36
+        ],
+        [
+          84.8,
+          83
+        ],
+        [
+          93.37,
+          36.3
+        ]
+      ],
+      "note": "Do not read these as true values. The sensor showed about 35 m/s² at rest, where 9.8 is expected. The jump at lift-off is real, its size is not reliable. The peak time is approximate."
+    },
+    {
+      "id": "rssi",
+      "name": "Signal strength",
+      "unit": "dBm",
+      "max": -70,
+      "min": -110,
+      "points": [
+        [
+          84.4,
+          -81
+        ],
+        [
+          84.8,
+          -96
+        ],
+        [
+          93.37,
+          -96
+        ]
+      ],
+      "note": "RSSI. Closer to zero is stronger. It dropped at lift-off. The log does not show why. Antenna direction and distance are possible causes. The drop time is approximate."
+    },
+    {
+      "id": "snr",
+      "name": "Signal-to-noise",
+      "unit": "dB",
+      "max": 15,
+      "min": -15,
+      "points": [
+        [
+          84.4,
+          9
+        ],
+        [
+          84.8,
+          -8
+        ],
+        [
+          93.37,
+          -5.7
+        ]
+      ],
+      "note": "Below zero means the signal was weaker than the background noise. LoRa can still decode some packets there. The drop time is approximate."
+    }
+  ],
+  "gap": [
+    86.0,
+    92.4
+  ],
+  "timeline": [
+    {
+      "t": "0 to 84.4 s",
+      "title": "On the ground",
+      "detail": "Altitude stays near zero. All 391 packets up to lift-off arrive."
+    },
+    {
+      "t": "84.6 to 85.0 s",
+      "title": "Lift-off",
+      "detail": "Acceleration jumps and altitude starts to rise."
+    },
+    {
+      "t": "85.0 to 86.0 s",
+      "title": "Fast climb",
+      "detail": "1.9 m to 35.1 m in one second. Velocity reaches 32.6 m/s."
+    },
+    {
+      "t": "86.0 to 92.4 s",
+      "title": "Most packets lost",
+      "detail": "31 packets go missing in one 6.4 s gap.",
+      "missing": true
+    },
+    {
+      "t": "Just before 92.4 s",
+      "title": "Highest point",
+      "detail": "199 m, kept by the onboard maximum."
+    },
+    {
+      "t": "92.4 to 93.4 s",
+      "title": "Falling, then silence",
+      "detail": "197.1 m to 187.0 m. The last packet shows 9.4 m/s downward."
+    }
+  ],
+  "findings": [
+    {
+      "title": "Parachute deployment not confirmed",
+      "evidence": "The console received a DEPLOYED event at 196.67 m, but the servo card read LOCKED.",
+      "next": "Inspect the airframe and parachute. Bench-test the release and its status report."
+    },
+    {
+      "title": "SD card logging failed",
+      "evidence": "The sensor panel shows SD FAIL.",
+      "next": "Check the card for any data. Fix logging before the next flight."
+    },
+    {
+      "title": "Telemetry packets lost",
+      "evidence": "33 lost in total, 31 of them in one 6.4 s gap that covers most of the climb and the highest point.",
+      "next": "Test antenna placement and orientation."
+    },
+    {
+      "title": "Accelerometer scale is wrong",
+      "evidence": "About 35 m/s² on the ground, so the 8.46 g maximum is unreliable.",
+      "next": "Check the ADXL345 range and scale. Do a six-face calibration."
+    },
+    {
+      "title": "Periodic zero packets",
+      "evidence": "18 packets, about every 5 s, with altitude 0 and blank velocity.",
+      "next": "Check what happens at every 23rd sequence number."
+    },
+    {
+      "title": "The log ends in flight",
+      "evidence": "The station showed LANDED, but the last reading is 187 m and falling.",
+      "next": "Check the landing detection. Keep recording until recovery."
+    }
+  ],
+  "lessons": [
+    "A status message is not proof of a physical event.",
+    "Good reception on the pad says little about reception in flight.",
+    "A sensor should pass a known test, such as reading 1 g at rest, before its data is trusted.",
+    "Backup logging matters most at the exact moment the radio fails."
+  ],
+  "photos": [
+    {
+      "src": "assets/flight/ground-station.webp",
+      "alt": "Ground station dashboard showing 187.0 m altitude, 199.0 m maximum, SD FAIL and servo LOCKED"
+    },
+    {
+      "src": "assets/flight/telemetry-charts.webp",
+      "alt": "Ground station charts of altitude, velocity, acceleration and signal over the last 120 seconds"
+    },
+    {
+      "src": "assets/flight/console.webp",
+      "alt": "Ground station console showing the DEPLOYED event received twice between no-telemetry warnings"
+    }
+  ],
+  "photosLabel": "Ground station screenshots from the report",
+  "report": "assets/viyug-report.pdf"
+}

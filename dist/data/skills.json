@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Cybersecurity",
+    "items": [
+      "Kali Linux",
+      "Wireshark",
+      "TShark",
+      "Ghidra",
+      "Burp Suite",
+      "CyberChef",
+      "Forensic investigation"
+    ]
+  },
+  {
+    "title": "Programming",
+    "items": [
+      "C",
+      "C++",
+      "Python",
+      "Bash"
+    ]
+  },
+  {
+    "title": "Systems",
+    "items": [
+      "Linux",
+      "Networking",
+      "Operating systems",
+      "System analysis"
+    ]
+  },
+  {
+    "title": "Embedded engineering",
+    "items": [
+      "Microcontrollers",
+      "ESP32",
+      "Sensors",
+      "Electronics",
+      "LoRa telemetry"
+    ]
+  },
+  {
+    "title": "Development",
+    "items": [
+      "Git",
+      "GitHub",
+      "Databases",
+      "MySQL"
+    ]
+  }
+]

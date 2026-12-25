@@ -1,0 +1,42 @@
+{
+  "name": "Mukesh S.",
+  "title": "Engineering Student | Cybersecurity | Systems Engineering | Space Technology",
+  "education": {
+    "college": "Kumaraguru College of Technology (KCT)",
+    "degree": "B.E. Information Technology",
+    "years": "2025–2029"
+  },
+  "introduction": "I explore cybersecurity, digital forensics, Linux, systems and embedded engineering, and space technology. I learn by building practical systems, investigating evidence and working with engineering teams.",
+  "biography": [
+    "I am an engineering student at KCT, interested in understanding how systems work, from network packets and operating systems to sensors and wireless telemetry. My focus is on practical learning, thoughtful engineering decisions, technical documentation, collaboration and continuous improvement.",
+    "Cybersecurity is where I investigate: packet captures, forensics and capture the flag competitions. Systems and embedded engineering is where I build: Linux, microcontrollers, sensors and radio links. Space technology brings the two together, because a rocket's telemetry is evidence too, and it has to be read honestly.",
+    "I work with others on Team VIYUG, which flies model rockets with live telemetry, and with Team NOVA at iQube."
+  ],
+  "current_focus": [
+    "Building TRACE, an offline network investigation tool",
+    "Model rocket telemetry with Team VIYUG",
+    "CTF practice and digital forensics"
+  ],
+  "interests": [
+    "Cybersecurity",
+    "Digital forensics",
+    "Network analysis",
+    "Linux systems",
+    "Reverse engineering",
+    "Embedded systems",
+    "Electronics",
+    "Space technology",
+    "Model rocketry",
+    "Telemetry systems",
+    "AI-assisted engineering"
+  ],
+  "strengths": [
+    "Team collaboration",
+    "Technical coordination",
+    "Problem-solving",
+    "Project planning",
+    "Leadership",
+    "Communication",
+    "Engineering decision-making"
+  ]
+}

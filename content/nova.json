@@ -1,0 +1,35 @@
+{
+  "id": "nova",
+  "name": "Team NOVA",
+  "organization": "iQube",
+  "introduction": "Team NOVA is my team at iQube. This page records what the team does together, and keeps my own part separate from the team's results.",
+  "objectives": [
+    "[ADD TEAM OBJECTIVES]"
+  ],
+  "responsibilities": [
+    "[ADD YOUR RESPONSIBILITIES]"
+  ],
+  "contributions": [
+    "[ADD PROJECT CONTRIBUTION]"
+  ],
+  "competitions": [
+    {
+      "title": "NAMMA CTF – Escape the Matrix",
+      "team": "Kodi enga-nu theriyuma#",
+      "result": "Runner-up (second place)",
+      "scope": "Team achievement",
+      "date": "[ADD DATE]",
+      "evidence": "[ADD EVIDENCE]"
+    }
+  ],
+  "projects": [],
+  "progress": [
+    "[ADD DEVELOPMENT PROGRESS]"
+  ],
+  "plans": [
+    "[ADD FUTURE PLANS]"
+  ],
+  "photos": [],
+  "documentation": "[ADD LINK]",
+  "published": true
+}

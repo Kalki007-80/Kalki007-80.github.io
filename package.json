@@ -1,0 +1,10 @@
+{
+  "name": "mission-control",
+  "private": true,
+  "type": "module",
+  "description": "Only needed to change the 3D scenes. The site itself runs without npm.",
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=dist/scene.js"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "0.188.0" }
+}

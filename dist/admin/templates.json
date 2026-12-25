@@ -1,0 +1,320 @@
+{
+  "records": {
+    "projects": {
+      "id": "",
+      "name": "[ADD NAME]",
+      "subtitle": "",
+      "category": "[ADD CATEGORY]",
+      "status": "Planning",
+      "featured": false,
+      "description": "[ADD DESCRIPTION]",
+      "problem": "[ADD PROBLEM]",
+      "motivation": "[ADD WHY YOU CHOSE THIS PROJECT]",
+      "role": "[ADD YOUR RESPONSIBILITY]",
+      "contribution": "[ADD PROJECT CONTRIBUTION]",
+      "solution": "[ADD SOLUTION]",
+      "technologies": [],
+      "features": [],
+      "planned": [],
+      "workflow": [],
+      "architecture": [],
+      "challenges": "[ADD CHALLENGES FACED]",
+      "lessons": "[ADD WHAT YOU LEARNED]",
+      "timeline": [],
+      "screenshots": [],
+      "image": "",
+      "darkImage": "",
+      "imageLabel": "",
+      "repo": "[ADD GITHUB REPOSITORY]",
+      "documentation": "[ADD LINK]",
+      "demo": "[ADD LINK]",
+      "evidence": "[ADD EVIDENCE]",
+      "start": "[ADD DATE]",
+      "end": "[ADD DATE]",
+      "published": false,
+      "videos": [],
+      "linkedin": []
+    },
+    "achievements": {
+      "id": "",
+      "title": "",
+      "result": "",
+      "organization": "",
+      "date": "[ADD DATE]",
+      "category": "",
+      "scope": "Individual",
+      "description": "[ADD DESCRIPTION]",
+      "role": "[ADD YOUR ROLE]",
+      "verification": "Self-reported",
+      "evidence": "[ADD EVIDENCE]",
+      "certificate": "[ADD CERTIFICATE]",
+      "link": "",
+      "published": false,
+      "images": [],
+      "videos": [],
+      "linkedin": []
+    },
+    "ctf": {
+      "id": "",
+      "title": "",
+      "platform": "",
+      "category": "",
+      "difficulty": "",
+      "date": "[ADD DATE]",
+      "competition": "",
+      "rank": "",
+      "team": "",
+      "description": "[ADD DESCRIPTION]",
+      "learning": "[ADD LEARNING OUTCOMES]",
+      "writeup": "[ADD LINK]",
+      "evidence": "[ADD EVIDENCE]",
+      "certificate": "[ADD CERTIFICATE]",
+      "verification": "Self-reported",
+      "published": false,
+      "images": [],
+      "videos": [],
+      "linkedin": []
+    },
+    "activities": {
+      "id": "",
+      "date": "[ADD DATE]",
+      "title": "",
+      "description": "",
+      "category": "",
+      "source": "Added by hand",
+      "verification": "Self-reported",
+      "link": "",
+      "published": false,
+      "images": [],
+      "videos": [],
+      "linkedin": []
+    },
+    "experience": {
+      "id": "",
+      "title": "",
+      "organization": "",
+      "date": "[ADD DATE]",
+      "end": "",
+      "description": "[ADD DESCRIPTION]",
+      "role": "[ADD YOUR RESPONSIBILITY]",
+      "verification": "Self-reported",
+      "certificate": "[ADD CERTIFICATE]",
+      "link": "",
+      "published": false,
+      "images": [],
+      "videos": [],
+      "linkedin": []
+    },
+    "skills": {
+      "title": "",
+      "description": "",
+      "items": [],
+      "images": [],
+      "videos": [],
+      "linkedin": [],
+      "published": false
+    }
+  },
+  "nested": {
+    "nova.projects": {
+      "id": "",
+      "name": "[ADD NAME]",
+      "subtitle": "",
+      "category": "[ADD CATEGORY]",
+      "status": "Planning",
+      "description": "[ADD DESCRIPTION]",
+      "problem": "[ADD PROBLEM]",
+      "motivation": "[ADD WHY YOU CHOSE THIS PROJECT]",
+      "role": "[ADD YOUR RESPONSIBILITY]",
+      "contribution": "[ADD PROJECT CONTRIBUTION]",
+      "solution": "[ADD SOLUTION]",
+      "technologies": [],
+      "features": [],
+      "planned": [],
+      "workflow": [],
+      "architecture": [],
+      "challenges": "[ADD CHALLENGES FACED]",
+      "lessons": "[ADD WHAT YOU LEARNED]",
+      "timeline": [],
+      "screenshots": [],
+      "image": "",
+      "darkImage": "",
+      "imageLabel": "",
+      "repo": "[ADD GITHUB REPOSITORY]",
+      "documentation": "[ADD LINK]",
+      "demo": "[ADD LINK]",
+      "evidence": "[ADD EVIDENCE]",
+      "start": "[ADD DATE]",
+      "end": "[ADD DATE]",
+      "published": false,
+      "videos": [],
+      "linkedin": []
+    },
+    "garage.projects": {
+      "id": "",
+      "name": "[ADD NAME]",
+      "subtitle": "",
+      "category": "[ADD CATEGORY]",
+      "status": "Planning",
+      "description": "[ADD DESCRIPTION]",
+      "problem": "[ADD PROBLEM]",
+      "motivation": "[ADD WHY YOU CHOSE THIS PROJECT]",
+      "role": "[ADD YOUR RESPONSIBILITY]",
+      "contribution": "[ADD PROJECT CONTRIBUTION]",
+      "solution": "[ADD SOLUTION]",
+      "technologies": [],
+      "features": [],
+      "planned": [],
+      "workflow": [],
+      "architecture": [],
+      "challenges": "[ADD CHALLENGES FACED]",
+      "lessons": "[ADD WHAT YOU LEARNED]",
+      "timeline": [],
+      "screenshots": [],
+      "image": "",
+      "darkImage": "",
+      "imageLabel": "",
+      "repo": "[ADD GITHUB REPOSITORY]",
+      "documentation": "[ADD LINK]",
+      "demo": "[ADD LINK]",
+      "evidence": "[ADD EVIDENCE]",
+      "start": "[ADD DATE]",
+      "end": "[ADD DATE]",
+      "published": false,
+      "videos": [],
+      "linkedin": []
+    },
+    "viyug.projects": {
+      "id": "",
+      "name": "[ADD NAME]",
+      "subtitle": "",
+      "category": "[ADD CATEGORY]",
+      "status": "Planning",
+      "description": "[ADD DESCRIPTION]",
+      "problem": "[ADD PROBLEM]",
+      "motivation": "[ADD WHY YOU CHOSE THIS PROJECT]",
+      "role": "[ADD YOUR RESPONSIBILITY]",
+      "contribution": "[ADD PROJECT CONTRIBUTION]",
+      "solution": "[ADD SOLUTION]",
+      "technologies": [],
+      "features": [],
+      "planned": [],
+      "workflow": [],
+      "architecture": [],
+      "challenges": "[ADD CHALLENGES FACED]",
+      "lessons": "[ADD WHAT YOU LEARNED]",
+      "timeline": [],
+      "screenshots": [],
+      "image": "",
+      "darkImage": "",
+      "imageLabel": "",
+      "repo": "[ADD GITHUB REPOSITORY]",
+      "documentation": "[ADD LINK]",
+      "demo": "[ADD LINK]",
+      "evidence": "[ADD EVIDENCE]",
+      "start": "[ADD DATE]",
+      "end": "[ADD DATE]",
+      "published": false,
+      "videos": [],
+      "linkedin": []
+    },
+    "nova.competitions": {
+      "title": "",
+      "team": "",
+      "result": "",
+      "scope": "Team achievement",
+      "date": "[ADD DATE]",
+      "evidence": "[ADD EVIDENCE]",
+      "description": "",
+      "images": [],
+      "videos": [],
+      "linkedin": []
+    },
+    "photos": {
+      "src": "",
+      "alt": ""
+    },
+    "screenshots": {
+      "src": "",
+      "alt": ""
+    },
+    "timeline": {
+      "date": "",
+      "detail": ""
+    },
+    "viyug.architecture": {
+      "name": "",
+      "detail": ""
+    },
+    "viyug.components": {
+      "id": "",
+      "name": "",
+      "role": "",
+      "result": ""
+    },
+    "viyug.timeline": {
+      "t": "",
+      "title": "",
+      "detail": ""
+    },
+    "viyug.findings": {
+      "title": "",
+      "evidence": "",
+      "next": ""
+    },
+    "viyug.charts": {
+      "id": "",
+      "name": "",
+      "unit": "",
+      "max": 100,
+      "min": 0,
+      "points": [
+        [
+          84.0,
+          0
+        ]
+      ],
+      "note": ""
+    },
+    "images": {
+      "src": "",
+      "alt": ""
+    },
+    "videos": {
+      "src": "",
+      "title": ""
+    },
+    "events": {
+      "title": "",
+      "date": "",
+      "place": "",
+      "description": "",
+      "role": "",
+      "images": [],
+      "videos": [],
+      "linkedin": [],
+      "published": true
+    }
+  },
+  "sections": {
+    "profile": {
+      "phone": "",
+      "photos": []
+    },
+    "viyug": {
+      "events": [],
+      "videos": [],
+      "linkedin": []
+    },
+    "nova": {
+      "events": [],
+      "videos": [],
+      "linkedin": []
+    },
+    "garage": {
+      "events": [],
+      "videos": [],
+      "linkedin": []
+    }
+  }
+}
