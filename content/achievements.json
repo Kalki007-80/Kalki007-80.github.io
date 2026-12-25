@@ -4,16 +4,26 @@
     "title": "NAMMA CTF – Escape the Matrix",
     "result": "Runner-up",
     "organization": "NAMMA CTF",
-    "date": "[ADD DATE]",
+    "date": "2026-10-07",
     "category": "CTF",
     "scope": "Team",
     "description": "Second place, competing as team Kodi enga-nu theriyuma#.",
     "role": "[ADD YOUR ROLE]",
     "verification": "Self-reported",
     "evidence": "[ADD EVIDENCE]",
-    "certificate": "[ADD CERTIFICATE]",
+    "certificate": "assets/uploads/44e1e9897b942c85.webp",
     "link": "nova.html",
-    "published": true
+    "published": true,
+    "images": [
+      {
+        "src": "assets/uploads/7cfede55cf30933c.webp",
+        "alt": " Team Kodi enga-nu theriyuma#, took photo with Seniors:  🥈 NAMMA CTF – Escape the Matrix  Secured second place with my team, Kodi Enga-nu Theriyuma#, in the NAMMA CTF cybersecurity competition at Kumaraguru Institutions on 7 October 2026. Our team received a cash prize of ₹2,000, recognizing our collaborative problem-solving, cybersecurity knowledge and analytical skills.  Achievement: Runner-up | Category: Cybersecurity & CTF | Prize: ₹2,000 (team award)"
+      }
+    ],
+    "videos": [],
+    "linkedin": [
+      "https://lnkd.in/p/gA95bwgN"
+    ]
   },
   {
     "id": "viyug-flight",
@@ -29,6 +39,9 @@
     "evidence": "assets/viyug-report.pdf",
     "certificate": "",
     "link": "viyug.html",
-    "published": true
+    "published": true,
+    "images": [],
+    "videos": [],
+    "linkedin": []
   }
 ]
