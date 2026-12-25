@@ -1,4 +1,70 @@
 {
-  "status": "not_configured",
-  "items": []
+  "status": "ok",
+  "username": "Kalki007-80",
+  "synced_at": "2026-12-25T14:18:44+00:00",
+  "items": [
+    {
+      "date": "2026-12-25",
+      "title": "New repository: Kalki007-80",
+      "description": "",
+      "category": "Repository",
+      "link": "https://github.com/Kalki007-80/Kalki007-80"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "New repository: Kalki007-80.github.io",
+      "description": "",
+      "category": "Repository",
+      "link": "https://github.com/Kalki007-80/Kalki007-80.github.io"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "New repository: trace-forensics",
+      "description": "TRACE is an offline tool that reads network captures and logs, finds suspicious activity and explains it in simple English with evidence. Ask questions, view alerts, an attack timeline and a 3D device map, and download reports. It does not change your files. A student project: an alert is not proof of an attack.",
+      "category": "Repository",
+      "link": "https://github.com/Kalki007-80/trace-forensics"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Pushed code to trace-forensics",
+      "description": "1 push that day.",
+      "category": "Code",
+      "link": "https://github.com/Kalki007-80/trace-forensics"
+    },
+    {
+      "date": "2026-10-25",
+      "title": "New repository: project-ayase",
+      "description": "AYASE is a local-first AI desktop companion combining conversational AI, privacy controls, desktop automation, cybersecurity workflows, and an animated companion interface.",
+      "category": "Repository",
+      "link": "https://github.com/Kalki007-80/project-ayase"
+    },
+    {
+      "date": "2026-10-21",
+      "title": "New repository: exos_chalet",
+      "description": "Security assessment of an Extreme Networks X460G2 switch (ExtremeXOS 22.7.1.2, Feb 2020) and its Chalet web interface. 17 findings incl. 1 Critical, 8 High. Includes redacted evidence, CVSS/CWE mapping, and a phased remediation roadmap. No exploit code.",
+      "category": "Repository",
+      "link": "https://github.com/Kalki007-80/exos_chalet"
+    },
+    {
+      "date": "2026-08-03",
+      "title": "New repository: networking_handbook",
+      "description": "A comprehensive Networking Interview Handbook with beginner-friendly explanations, Linux labs, Wireshark analysis, real-world analogies, troubleshooting guides, hands-on projects, and 100+ interview questions.",
+      "category": "Repository",
+      "link": "https://github.com/Kalki007-80/networking_handbook"
+    },
+    {
+      "date": "2026-07-22",
+      "title": "New repository: Cyb3r_m6tr1x",
+      "description": "Learning of cybersecurity from foundation.",
+      "category": "Repository",
+      "link": "https://github.com/Kalki007-80/Cyb3r_m6tr1x"
+    },
+    {
+      "date": "2026-07-01",
+      "title": "New repository: networking_cybersecurity_bootcamp",
+      "description": "A 12-day hands-on networking & cybersecurity bootcamp — Python-built recon tools (DNS/ping/traceroute, subnet scanner, service/banner detection, HTTP client internals) culminating in a custom multi-threaded HTTP server and a capstone network reconnaissance suite.",
+      "category": "Repository",
+      "link": "https://github.com/Kalki007-80/networking_cybersecurity_bootcamp"
+    }
+  ]
 }
