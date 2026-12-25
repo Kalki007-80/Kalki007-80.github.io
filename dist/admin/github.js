@@ -47,6 +47,7 @@ const NAMES = ['profile', 'projects', 'achievements', 'ctf', 'activities', 'nova
   addEventListener('DOMContentLoaded', () => {
     addEventListener('pagehide', () => { at('key').value = ''; }); // a typed key must not come back with the Back button
     const form = at('login'), out = at('login-status'); try { at('repo').value = localStorage.getItem('mc-admin-repo') || ''; } catch { /* storage is blocked */ }
+    if (window.top !== window.self) { form.replaceChildren(form.querySelector('h1'), Object.assign(document.createElement('p'), { textContent: 'Sign-in is switched off here, because this page is shown inside another page. Open it directly in its own tab.' })); return; }
     form.addEventListener('submit', async e => {
       e.preventDefault(); const btn = form.querySelector('button'); btn.disabled = true; out.textContent = 'Checking with GitHub…';
       try {

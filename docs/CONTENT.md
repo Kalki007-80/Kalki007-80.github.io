@@ -67,3 +67,7 @@ Each project page answers eight questions. A question is hidden until its field 
 ## The satellite part of the flight
 
 The home page replays the real flight log first. After 187 m the journey is imagined, and the text says so. The wording is in `content/site.json` under `flight`: `deploy_title`, `deploy` and `calls_title`. The name on the satellite comes from `content/profile.json`. The satellite calls every published project by itself, up to eight, and fills the free places with the CTF arena and team pages.
+
+## Photos
+
+Each photo has a short **caption** and a big **description** box. Visitors click the photo and read the description next to it, on the same page. In the description, an empty line starts a new paragraph, `- ` at the start of a line makes a list, and `**words**` makes bold text. The Bold and Bullet list buttons add these for you.

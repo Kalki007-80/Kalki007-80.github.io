@@ -10,7 +10,8 @@ function safeUrl(raw) {
   if (!good(raw)) return null; const s = raw.trim();
   try { const u = new URL(s, location.href); if (/^(https?|mailto):/i.test(s)) return ['https:', 'http:', 'mailto:'].includes(u.protocol) ? s : null; return u.origin === location.origin && !/^[a-z][a-z0-9+.-]*:|^\/\//i.test(s) ? s : null; } catch { return null; }
 }
-function link(label, href, cls = 'button') { const u = safeUrl(href); if (!u) return null; const a = el('a', cls, label); a.href = u; if (/^https?:/i.test(u)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; }
+const LOCAL_IMAGE = /^(?!https?:)[^?#]+\.(png|jpe?g|webp)$/i;
+function link(label, href, cls = 'button') { const u = safeUrl(href); if (!u) return null; if (LOCAL_IMAGE.test(u)) { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', () => view([{ src: u, alt: label }], 0)); return b; } const a = el('a', cls, label); a.href = u; if (/^https?:/i.test(u)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; }
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const nice = d => { const m = /^(\d{4})(?:-(\d\d))?(?:-(\d\d))?/.exec(d || ''); return m ? [m[3] && +m[3], m[2] && MONTHS[m[2] - 1], m[1]].filter(Boolean).join(' ') : good(d) ? d : ''; };
 const range = (a, b) => [nice(a), nice(b)].filter(Boolean).join(' to ');
@@ -22,7 +23,42 @@ const status = s => good(s) ? el('span', 'status ' + STATE(s), s) : null;
 const block = (title, body, cls = '') => { const c = typeof body === 'string' ? (good(body) && el('p', '', body)) : Array.isArray(body) ? bullets(body) : body; return c ? el('section', 'block ' + cls, el('h2', '', title), c) : null; };
 const isDark = () => document.documentElement.dataset.theme === 'dark';
 function picture(src, dark, alt) { const s = safeUrl(src); if (!s) return null; const i = el('img'); i.alt = alt || ''; i.loading = 'lazy'; i.decoding = 'async'; const d = safeUrl(dark); if (d) { i.dataset.light = s; i.dataset.dark = d; } i.src = d && isDark() ? d : s; return i; }
-const gallery = (photos, label) => { const g = list(photos).map(p => typeof p === 'string' ? { src: p } : p).map(p => { const i = picture(p.src, p.dark, p.alt || label); if (!i) return null; const a = el('a', '', i); a.href = safeUrl(p.src); a.target = '_blank'; a.rel = 'noopener'; return el('figure', '', a, good(p.alt) && el('figcaption', '', p.alt)); }).filter(Boolean); return g.length ? el('div', 'gallery', g) : null; };
+// Photo descriptions may use blank lines, "- " lists and **bold**. A line such as "Result: Runner-up | Prize: 2,000" becomes a row
+// of facts, and a short line that starts with an emoji becomes a heading. Everything is still added as text, never as HTML.
+function rich(v) {
+  const bold = s => s.split(/\*\*(.+?)\*\*/).map((x, i) => i % 2 ? el('strong', '', x) : x), out = []; let items = [], lines = [];
+  const flush = () => { if (lines.length) out.push(el('p', '', lines.flatMap((l, i) => [i > 0 && el('br'), ...bold(l)]))); if (items.length) out.push(el('ul', 'bullets', items.map(x => el('li', '', bold(x))))); lines = []; items = []; };
+  for (const raw of String(v).trim().split('\n')) {
+    const l = raw.trim(), item = /^[-•]\s+(.*)/.exec(l), facts = l.split('|').map(x => /^\s*([^:|]{1,30}):\s*(.+?)\s*$/.exec(x));
+    if (!l) flush(); else if (item) { if (lines.length) flush(); items.push(item[1]); } else if (facts.length > 1 && facts.every(Boolean)) { flush(); out.push(el('dl', 'story-facts', facts.map(f => el('div', '', el('dt', '', f[1]), el('dd', '', f[2]))))); }
+    else if (l.length < 80 && /^\p{Extended_Pictographic}/u.test(l)) { flush(); out.push(el('p', 'story-head', bold(l))); } else { if (items.length) flush(); lines.push(l); }
+  }
+  flush(); return out;
+}
+// The photo viewer. It opens on the same page, so visitors read the story next to the photo and never land on a bare file.
+let openPhoto;
+function view(photos, at) {
+  if (!openPhoto) {
+    const d = el('dialog', 'photo-view'), img = el('img'), title = el('h2'), words = el('div', 'photo-words'), count = el('p', 'meta'), nav = el('div', 'photo-nav'), btn = (t, f, c = 'button') => { const b = el('button', c, t); b.type = 'button'; b.addEventListener('click', f); return b; };
+    title.id = 'photo-title'; d.setAttribute('aria-labelledby', title.id); words.tabIndex = 0; let set = [], i = 0;
+    const show = n => { i = (n + set.length) % set.length; const p = set[i]; img.src = safeUrl(p.src); img.alt = p.alt || ''; title.textContent = p.alt || 'Photo'; words.replaceChildren(...good(p.description) ? rich(p.description) : []); words.hidden = !good(p.description); words.scrollTop = 0; nav.hidden = set.length < 2; count.textContent = `Photo ${i + 1} of ${set.length}`; };
+    nav.append(btn('Previous', () => show(i - 1)), btn('Next', () => show(i + 1)), count); const close = btn('Close', () => d.close(), 'button photo-close');
+    d.append(el('div', 'photo-stage', img), el('div', 'photo-side', close, title, words, nav)); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('keydown', e => { if (set.length > 1 && !e.target.closest('.photo-words') && ['ArrowLeft', 'ArrowRight'].includes(e.key)) show(i + (e.key === 'ArrowLeft' ? -1 : 1)); });
+    document.body.append(d); openPhoto = (list, n) => { set = list; show(n); d.showModal(); close.focus(); };
+  }
+  openPhoto(photos, at);
+}
+// Older photos had one box for everything. A very long caption is treated as the description, and its double spaces as line breaks.
+const photo = (p, label) => { p = typeof p === 'string' ? { src: p } : p; const long = good(p.alt) && p.alt.length > 140 && !good(p.description); return { ...p, alt: long || !good(p.alt) ? label : p.alt.trim(), caption: !long && good(p.alt), description: long ? p.alt.trim().replace(/\s{2,}/g, '\n\n') : p.description }; };
+const press = (cls, open, ...kids) => { const b = el('button', cls, ...kids); b.type = 'button'; b.addEventListener('click', open); return b; };
+const gallery = (photos, label) => {
+  const set = list(photos).map(p => photo(p, label)).filter(p => safeUrl(p.src)); if (!set.length) return null;
+  return el('div', 'gallery', set.map((p, i) => {
+    const open = () => view(set, i), b = press('photo', open, picture(p.src, p.dark, p.alt)); b.setAttribute('aria-label', 'Open photo: ' + p.alt);
+    if (!good(p.description)) return el('figure', '', b, p.caption && el('figcaption', '', p.alt));
+    const long = p.description.length > 700; return el('figure', 'storied', b, el('figcaption', 'story', p.caption && el('strong', 'story-title', p.alt), el('div', 'story-text' + (long ? ' cut' : ''), rich(p.description)), long && press('text', open, 'Read the full story')));
+  }));
+};
 // Videos: uploaded files play here. YouTube loads only after a click, so nobody is tracked just for opening the page.
 function video(v) {
   const u = safeUrl(v.src), title = good(v.title) ? v.title : 'Video'; if (!u) return null; const yt = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(u);
@@ -160,9 +196,17 @@ function viyugPage(root, v) {
   root.replaceChildren(...[docHead(v.name, v.subtitle, v.introduction, el('p', 'actions', link('Download the report (PDF)', v.report, 'button solid'), link('GitHub repository', v.repo), link('Documentation', v.documentation))), figures(v.metrics), el('div', 'spec', view, panel), own.length ? el('div', 'split', own) : null, el('section', 'block', el('h2', '', 'Flight data'), el('div', 'space-grid', flightChart(v), packetBars(v.metrics))), block('Flight timeline', line), block('From sensor to screen', flow(v.architecture)), el('section', 'block', el('h2', '', 'What went wrong, and what comes next'), el('p', 'lead', 'Post-flight findings from the technical review. Parachute deployment and recovery were not confirmed.'), finds), block('Engineering lessons', v.lessons), block('Areas of work', tags(v.work)), block('Events', events(v.events)), block(v.photosLabel || 'Photographs', gallery(v.photos, v.name)), block('Videos', videos(v.videos)), posts(v.linkedin).length ? el('p', 'actions', posts(v.linkedin, 'button')) : null, list(v.projects).length ? el('div', 'project-list', v.projects.map(projectRow)) : null].filter(Boolean));
   choose(sel); viewer(view, 'rocket').then(a => { api = a; if (!a) view.remove(); else a.select(parts[sel].id); });
 }
-function teamPage(root, t) {
-  const comps = list(t.competitions).filter(c => good(c.title)), own = pick(t, [['responsibilities', 'My responsibilities'], ['contributions', 'My contributions']]);
-  root.replaceChildren(...[docHead(t.name, t.organization, t.introduction, link('Documentation', t.documentation)), block('Objectives', t.objectives), comps.length ? el('section', 'block', el('h2', '', 'Competitions'), el('ol', 'medals', comps.map(c => el('li', '', el('strong', 'result', c.result), el('div', '', el('h3', '', c.title), el('p', '', [good(c.team) && 'Team ' + c.team, nice(c.date)].filter(Boolean).join(', ')), good(c.scope) && el('p', 'meta', c.scope), good(c.description) && el('p', '', c.description), el('p', 'entry-links', link('Evidence', c.evidence, 'text'), ...posts(c.linkedin)), media(c, c.title)))))) : null, block('Events', events(t.events)), own.length ? el('div', 'split', own) : null, block('Areas of work', tags(t.areas)), list(t.projects).length ? el('section', 'block', el('h2', '', 'Projects'), el('div', 'project-list', t.projects.map(projectRow))) : null, block('Development progress', t.progress), block('Future plans', t.plans), block('Photographs', gallery(t.photos, t.name)), block('Videos', videos(t.videos)), posts(t.linkedin).length ? el('p', 'actions', posts(t.linkedin, 'button')) : null].filter(Boolean));
+// A competition is often saved twice: once on the team page and once under Achievements or CTF records. Photos, dates and links
+// added to either one show up here, so nothing has to be uploaded twice.
+const same = v => String(v || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+function withRecords(t, d, here) {
+  const records = [...d.achievements, ...d.ctf], comps = list(t.competitions).filter(c => good(c.title)), used = new Set();
+  const joined = comps.map(c => { const hits = records.filter(r => same(r.title) === same(c.title)); hits.forEach(r => used.add(same(r.title))); const all = [c, ...hits], first = k => all.map(r => r[k]).find(good), every = (k, id) => [...new Map(all.flatMap(r => list(r[k])).map(x => [id(x), x])).values()]; return { ...c, date: first('date'), evidence: first('evidence'), certificate: first('certificate'), description: first('description'), images: every('images', x => x.src || x), photos: every('photos', x => x.src || x), videos: every('videos', x => x.src || x), linkedin: every('linkedin', x => x) }; });
+  return [...joined, ...d.achievements.filter(a => a.link === here && !used.has(same(a.title))).map(a => ({ ...a, scope: a.scope && a.scope + ' achievement' }))];
+}
+function teamPage(root, t, comps = []) {
+  const own = pick(t, [['responsibilities', 'My responsibilities'], ['contributions', 'My contributions']]);
+  root.replaceChildren(...[docHead(t.name, t.organization, t.introduction, link('Documentation', t.documentation)), block('Objectives', t.objectives), comps.length ? el('section', 'block', el('h2', '', 'Competitions and achievements'), el('ol', 'medals', comps.map(c => el('li', '', el('strong', 'result', c.result), el('div', '', el('h3', '', c.title), el('p', '', [good(c.team) && 'Team ' + c.team, nice(c.date)].filter(Boolean).join(', ')), good(c.scope) && el('p', 'meta', c.scope), good(c.description) && el('p', '', c.description), el('p', 'entry-links', link('Evidence', c.evidence, 'text'), link('Certificate', c.certificate, 'text'), ...posts(c.linkedin)), media(c, c.title)))))) : null, block('Events', events(t.events)), own.length ? el('div', 'split', own) : null, block('Areas of work', tags(t.areas)), list(t.projects).length ? el('section', 'block', el('h2', '', 'Projects'), el('div', 'project-list', t.projects.map(projectRow))) : null, block('Development progress', t.progress), block('Future plans', t.plans), block('Photographs', gallery(t.photos, t.name)), block('Videos', videos(t.videos)), posts(t.linkedin).length ? el('p', 'actions', posts(t.linkedin, 'button')) : null].filter(Boolean));
 }
 
 const page = document.body.dataset.page;
@@ -171,5 +215,5 @@ if (page !== 'none') data.then(d => {
   if (page === 'home') { home(d); if (location.hash.length > 1 && location.hash !== '#top') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); return; }
   const root = $('doc'), all = [...d.projects, ...list(d.nova.projects), ...list(d.viyug.projects), ...list(d.garage.projects)];
   if (page === 'detail') { const go = () => { const id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('id') || ''; if (['nova', 'viyug', 'garage'].includes(id)) return location.replace(id + '.html'); projectPage(root, all.find(x => x.id === id), 'index.html#projects'); }; go(); addEventListener('hashchange', () => { if (location.hash !== '#main') { go(); scrollTo(0, 0); } }); }
-  if (page === 'viyug') viyugPage(root, d.viyug); if (page === 'nova') teamPage(root, d.nova); if (page === 'garage') teamPage(root, d.garage);
+  if (page === 'viyug') viyugPage(root, d.viyug); if (page === 'nova' || page === 'garage') teamPage(root, d[page], withRecords(d[page], d, page + '.html'));
 }).catch(e => { console.error(e); const box = $('doc') || $('project-list'); box?.replaceChildren(empty('The content files could not be loaded. If you opened this page as a file, start a local web server first. The README shows how.')); });

@@ -36,6 +36,20 @@ class Content(unittest.TestCase):
             for ref in re.findall(r'"(assets/[^"]+)"', json.dumps(pub.read(name))):
                 self.assertTrue((ROOT / 'dist' / ref).exists(), ref)
 
+    def test_unused_uploads_are_found(self):
+        old = pub.PUBLIC
+        with tempfile.TemporaryDirectory() as folder:
+            try:
+                pub.PUBLIC = Path(folder) / 'data'
+                uploads = Path(folder) / 'assets' / 'uploads'
+                pub.PUBLIC.mkdir(), uploads.mkdir(parents=True)
+                (pub.PUBLIC / 'a.json').write_text('{"src": "assets/uploads/used.webp"}', encoding='utf8')
+                for name in ('used.webp', 'hidden.webp'):
+                    (uploads / name).write_bytes(b'x')
+                self.assertEqual([f.name for f in pub.unused_uploads()], ['hidden.webp'])
+            finally:
+                pub.PUBLIC = old
+
     def test_section_links_exist(self):
         ids = {p.name: set(re.findall(r'id="([^"]+)"', p.read_text(encoding='utf8'))) for p in (ROOT / 'dist').glob('*.html')}
         for page in (ROOT / 'dist').glob('*.html'):

@@ -1,5 +1,5 @@
 """Turns content/ (everything, with placeholders and hidden records) into dist/data/ (public only)."""
-import json, re
+import json, os, re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -66,7 +66,17 @@ def publish():
     write_json(PUBLIC / 'meta.json', {'published_at': datetime.now(timezone.utc).isoformat(timespec='seconds')})
 
 
+def unused_uploads():
+    """Uploaded files that no public record uses, for example those of a hidden or deleted record."""
+    public = ''.join(p.read_text(encoding='utf8') for p in PUBLIC.glob('*.json'))
+    return [f for f in (PUBLIC.parent / 'assets' / 'uploads').glob('*') if f.is_file() and f.name not in public]
+
+
 if __name__ == '__main__':
     publish()
+    if os.environ.get('GITHUB_ACTIONS') == 'true':  # only in the copy that is published, never in your folder
+        for file in unused_uploads():
+            file.unlink()
+            print('Left out of the website, because no public record uses it:', file.name)
     todo = [m for n in NAMES for m in missing(read(n), n)]
     print(f'Published {len(NAMES)} files to dist/data. {len(todo)} placeholders are still empty and stay hidden.')

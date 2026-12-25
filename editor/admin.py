@@ -175,6 +175,9 @@ class Preview(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
+    def list_directory(self, path):  # a folder address shows nothing, the same as on GitHub Pages
+        self.send_error(404)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()

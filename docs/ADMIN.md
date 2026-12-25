@@ -45,3 +45,30 @@ Make a key once:
 - Everything in `dist/` is public after you deploy, even a file no page links to. Deleting a record does not delete its uploaded file. Remove unused files from `dist/assets/uploads/`.
 - If the source is in a **public** GitHub repository, people can read hidden records in `content/`, and old versions too. Use a private repository if that matters.
 - Never put passwords or API keys in any field. A phone number is optional and public.
+
+## What protects the public website
+
+- A photo saved under Achievements or CTF records also appears on the team page when the title matches a competition there, or when **Link** is `nova.html` or `garage.html`. Upload it once.
+- Uploaded files that no public record uses are left out of the website at each build. They stay in the repository, and a public repository can be read by anyone, so hiding a record does not make it secret.
+- A folder address shows the "page does not exist" page, never a list of files.
+- The website does not show inside another website's page.
+- Every page has a content security policy. The browser runs only the website's own scripts, so injected code does not run.
+- Everything you type is added as text, never as HTML.
+- Photos open in a viewer, not as a bare file. Their addresses are still public, because a browser must download a picture to show it. File names are random and carry no personal details. **Do not upload a picture that must stay private.**
+- The sign-in form switches itself off when another website shows the admin page inside its own page.
+
+## Photo descriptions
+
+Everything is plain text, so pasted code never runs. These patterns get a design:
+
+```
+🥈 A short line that starts with an emoji becomes a heading
+
+A normal paragraph, with **important words** in bold.
+
+- One point per line makes a list
+
+Result: Runner-up | Category: CTF | Team: Example
+```
+
+The last line, with two or more `Name: value` parts split by `|`, becomes a row of facts.

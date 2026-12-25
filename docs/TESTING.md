@@ -6,8 +6,8 @@ Run on 25 December 2026 with Chromium on Linux.
 
 | Test | Result |
 |---|---|
-| `python3 -m unittest discover -s tests` | 13 of 13 passed |
-| `node tests/browser.cjs` | 86 of 86 passed |
+| `python3 -m unittest discover -s tests` | 14 of 14 passed |
+| `node tests/browser.cjs` | 94 of 94 passed |
 
 ## What is covered
 

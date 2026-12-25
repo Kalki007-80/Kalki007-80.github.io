@@ -232,11 +232,13 @@
     },
     "photos": {
       "src": "",
-      "alt": ""
+      "alt": "",
+      "description": ""
     },
     "screenshots": {
       "src": "",
-      "alt": ""
+      "alt": "",
+      "description": ""
     },
     "timeline": {
       "date": "",
@@ -278,7 +280,8 @@
     },
     "images": {
       "src": "",
-      "alt": ""
+      "alt": "",
+      "description": ""
     },
     "videos": {
       "src": "",
