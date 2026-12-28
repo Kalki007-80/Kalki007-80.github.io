@@ -22,7 +22,7 @@ Do not open `dist/index.html` by double-clicking it. Browsers block data files o
 | `editor/` | The private editor, Nirvaagi, for your computer |
 | `dist/nirvaagi.html` | The hidden Nirvaagi page for the live website |
 | `src/` | Source of the 3D scenes |
-| `tools/` | GitHub sync and CSV templates |
+| `tools/` | CSV template |
 | `tests/` | Automated checks |
 | `docs/` | Guides and reports |
 | `backup/original-v2.zip` | The original portfolio, untouched |
@@ -31,7 +31,7 @@ Do not open `dist/index.html` by double-clicking it. Browsers block data files o
 
 - [Update the content](docs/CONTENT.md)
 - [Nirvaagi and security](docs/NIRVAAGI.md)
-- [Activity and API sync](docs/API.md)
+- [Importing records](docs/IMPORT.md)
 - [Put it online](docs/DEPLOYMENT.md)
 - [What information is missing](docs/MISSING-INFO.md)
 - [Audit of the original](docs/AUDIT.md), [test report](docs/TESTING.md), [roadmap](docs/ROADMAP.md)

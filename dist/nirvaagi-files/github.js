@@ -2,9 +2,9 @@
 // Sign-in and saving for the hidden Nirvaagi page. The lock is GitHub itself, not the hidden address:
 // without a key that GitHub accepts for this repository, nothing can be read or changed here.
 // The key stays in this tab's memory. It is never written to the site, to storage or to a log.
-const NAMES = ['profile', 'projects', 'achievements', 'ctf', 'activities', 'nova', 'viyug', 'garage', 'experience', 'skills', 'site', 'arena'];
+const NAMES = ['profile', 'projects', 'achievements', 'ctf', 'nova', 'viyug', 'garage', 'experience', 'skills', 'site', 'arena'];
 (() => {
-  const at = id => document.getElementById(id), HOLDER = /^\s*\[[A-Z][^\]]*\]\s*$/, filled = v => typeof v === 'string' && v.trim() !== '' && !HOLDER.test(v), LISTS = ['projects', 'achievements', 'ctf', 'activities', 'experience', 'skills'];
+  const at = id => document.getElementById(id), HOLDER = /^\s*\[[A-Z][^\]]*\]\s*$/, filled = v => typeof v === 'string' && v.trim() !== '' && !HOLDER.test(v), LISTS = ['projects', 'achievements', 'ctf', 'experience', 'skills'];
   let key = '', repo = '', branch = '', idle; const shas = {}, cache = {}, waiting = new Map();
   async function gh(path, method = 'GET', body) {
     let r; try { r = await fetch(`https://api.github.com/repos/${repo}${path}`, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, body: body && JSON.stringify(body) }); } catch { throw new Error('GitHub could not be reached from this page. Check your internet. The private preview link blocks it, so use the real website or Nirvaagi on your computer.'); }

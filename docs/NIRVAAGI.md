@@ -1,6 +1,6 @@
 # Nirvaagi and security
 
-There are two doors to the same editor. Both let you add projects, CTFs, experience, achievements, skills, activities, rocketry events, photos and contact details, with images, videos and LinkedIn posts.
+There are two doors to the same editor. Both let you add projects, CTFs, experience, achievements, skills, rocketry events, photos and contact details, with images, videos and LinkedIn posts.
 
 | | On your computer | Hidden page on the website |
 |---|---|---|

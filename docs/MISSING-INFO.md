@@ -25,4 +25,3 @@ Nothing below shows on the website until it is filled in. Nirvaagi shows a live 
 - [ ] **Team NOVA:** objectives, your responsibilities and contributions, projects, progress, plans, photos
 - [ ] **KCT Garage:** projects and photos. No project was supplied.
 - [ ] **CTF records:** individual challenges and write-ups
-- [ ] **GitHub username** for automatic activity

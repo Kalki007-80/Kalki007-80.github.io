@@ -74,7 +74,7 @@ const flow = steps => { const g = list(steps).map(s => typeof s === 'string' ? {
 const docHead = (title, sub, intro, ...extra) => el('header', 'doc-head', el('h1', '', title), good(sub) && el('p', 'doc-sub', sub), good(intro) && el('p', 'lead', intro), ...extra);
 
 async function load(n) { const r = await fetch('data/' + n + '.json'); if (!r.ok) throw new Error(n + '.json: ' + r.status); return r.json(); }
-const FILES = ['profile', 'projects', 'achievements', 'ctf', 'activities', 'nova', 'viyug', 'garage', 'experience', 'skills', 'site', 'arena', 'github', 'meta'];
+const FILES = ['profile', 'projects', 'achievements', 'ctf', 'nova', 'viyug', 'garage', 'experience', 'skills', 'site', 'arena', 'meta'];
 export const data = Promise.all(FILES.map(load)).then(v => Object.fromEntries(FILES.map((n, i) => [n, v[i]])));
 
 /* ---------- Shared pieces ---------- */
@@ -151,22 +151,11 @@ function home(d) {
   $('achievement-list').replaceChildren(...[...d.achievements].sort(byDate).map(a => el('li', '', el('strong', 'result', a.result || a.category || ''), el('div', '', el('h3', '', a.title), el('p', '', [a.scope && a.scope + ' achievement', nice(a.date)].filter(good).join(', ')), good(a.description) && el('p', '', a.description), good(a.role) && el('p', '', 'My role: ' + a.role), el('p', 'entry-links', badge(a.verification), link('Details', a.link, 'text'), link('Evidence', a.evidence, 'text'), link('Certificate', a.certificate, 'text'), ...posts(a.linkedin)), media(a, a.title)))));
   $('experience-list').replaceChildren(...[...d.experience].sort(byDate).map(r => record(r, 'job')));
   $('skills-list').replaceChildren(...d.skills.flatMap(s => goodList(s.items).length ? [el('div', '', el('dt', '', s.title), el('dd', '', good(s.description) && el('p', 'skill-note', s.description), tags(s.items), posts(s.linkedin).length > 0 && el('p', 'entry-links', posts(s.linkedin)), media(s, s.title)))] : []));
-  activity(d);
   // Contact
   const cards = [good(p.email) && ['Email', 'mailto:' + p.email.trim(), p.email.trim()], good(p.phone) && ['Phone', 'tel:' + p.phone.replace(/[^+\d]/g, ''), p.phone], safeUrl(p.resume) && ['Resume', safeUrl(p.resume), 'Open'], ...socials.map(([k, v]) => [k, v, account(v)])].filter(Boolean);
   $('contact-links').replaceChildren(...contactList(cards)); const linkedin = socials.find(([k]) => /linkedin/i.test(k)); if (linkedin) linkedinCode(linkedin[1]).then(code => code && $('contact-qr').replaceChildren(code)).catch(() => { /* the link itself still works */ });
   $('contact-lead').textContent = cards.length ? 'Open to internships, competitions, research and engineering teams.' : 'Contact links are not published yet.'; if (good(p.location)) $('contact-lead').textContent += ' Based in ' + p.location + '.';
   $('person-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: p.name, description: p.introduction, affiliation: { '@type': 'CollegeOrUniversity', name: e.college }, knowsAbout: goodList(p.interests), sameAs: socials.map(s => s[1]) });
-}
-function activity(d) {
-  const bare = { images: null, videos: null, linkedin: null }; const items = [...d.activities, ...list(d.viyug.events).filter(e => good(e.title)).map(r => ({ ...r, ...bare, category: 'Rocketry', source: 'Rocketry event' })), ...d.ctf.map(r => ({ ...r, ...bare, category: 'CTF', source: 'CTF record' })), ...d.experience.map(r => ({ ...r, ...bare, category: 'Experience', source: 'Experience record' })), ...list(d.github.items).map(r => ({ ...r, source: 'GitHub API', verification: 'GitHub API' }))].sort(byDate);
-  filterable(items, { search: 'activity-search', selects: [['activity-category', r => r.category], ['activity-month', r => good(r.date) ? r.date.slice(0, 7) : '', nice]], draw: rows => {
-    const groups = new Map(); for (const r of rows) { const k = nice((r.date || '').slice(0, 7)) || 'Undated records'; groups.set(k, [...(groups.get(k) || []), r]); }
-    $('activity-list').replaceChildren(...[...groups].map(([k, v]) => el('section', 'month', el('h3', '', k), el('ol', 'ledger', v.map(r => record(r)))))); $('activity-count').textContent = rows.length ? `${rows.length} of ${items.length} activities` : 'No activity matches. Clear the search or the filters.'; } });
-  const months = new Map(); items.filter(r => good(r.date)).forEach(r => { const k = r.date.slice(0, 7); months.set(k, (months.get(k) || 0) + 1); }); const max = Math.max(1, ...months.values()); $('activity-months').replaceChildren(...[...months].slice(0, 6).map(([k, n]) => { const i = el('i'); i.style.width = 100 * n / max + '%'; return el('div', 'mrow', el('span', '', nice(k)), el('div', 'pbar', i), el('strong', '', n)); }));
-  $('project-progress').replaceChildren(...d.projects.map(p => el('li', '', link(p.name, 'detail.html#' + p.id, 'text'), status(p.status))));
-  const stamp = s => { const t = new Date(s); return isNaN(t) ? '' : t.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); }; const src = [['Records added by hand', d.meta.published_at && 'Last published ' + stamp(d.meta.published_at)]]; if (d.github.status === 'ok') src.push(['GitHub API, ' + d.github.username, 'Last synced ' + stamp(d.github.synced_at)]);
-  $('activity-sources').replaceChildren(...src.map(([a, b]) => el('li', '', el('strong', '', a), b && el('span', '', b))));
 }
 
 /* ---------- Other pages ---------- */

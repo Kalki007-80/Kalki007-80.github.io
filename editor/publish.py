@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT, PUBLIC = ROOT / 'content', ROOT / 'dist' / 'data'
-NAMES = ['profile', 'projects', 'achievements', 'ctf', 'activities', 'nova', 'viyug', 'garage', 'experience', 'skills', 'site', 'arena']
-LISTS = {'projects', 'achievements', 'ctf', 'activities', 'experience', 'skills'}
+NAMES = ['profile', 'projects', 'achievements', 'ctf', 'nova', 'viyug', 'garage', 'experience', 'skills', 'site', 'arena']
+LISTS = {'projects', 'achievements', 'ctf', 'experience', 'skills'}
 PLACEHOLDER = re.compile(r'\s*\[[A-Z][^\]]*\]\s*')
 
 
@@ -61,8 +61,8 @@ def publish():
         if isinstance(data, dict) and data.get('published') is False:
             data = {k: v for k, v in data.items() if k in ('id', 'name')}
         write_json(PUBLIC / f'{name}.json', clean(data))
-    if not (PUBLIC / 'github.json').exists():
-        write_json(PUBLIC / 'github.json', {'status': 'not_configured', 'items': []})
+    for old in ('activities.json', 'github.json'):  # from the Activity dashboard, which was removed
+        (PUBLIC / old).unlink(missing_ok=True)
     write_json(PUBLIC / 'meta.json', {'published_at': datetime.now(timezone.utc).isoformat(timespec='seconds')})
 
 

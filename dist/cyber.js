@@ -12,7 +12,7 @@ function records(d) {
   list(d.projects).forEach(p => project(p, 'project')); for (const t of [d.nova, d.viyug, d.garage]) list(t.projects).forEach(p => project(p, 'project'));
   put('team', d.viyug.name, 'viyug.html', d.viyug.introduction, d.viyug.subtitle, d.viyug.work, list(d.viyug.components).map(c => [c.name, c.role])); put('team', d.nova.name, 'nova.html', d.nova.introduction, d.nova.areas); put('team', d.garage.name, 'garage.html', d.garage.introduction, d.garage.areas);
   list(d.skills).forEach(s => put('skill', `${s.title}: ${list(s.items).join(', ')}`, '#skills'));
-  list(d.ctf).forEach(c => put('ctf', `${c.title}, ${c.rank || ''}`.replace(/, $/, ''), '#ctf', c.category, c.description)); list(d.experience).forEach(x => put('experience', x.title + (x.organization ? ' at ' + x.organization : ''), '#experience', x.description)); list(d.activities).forEach(a => put('activity', a.title, '#activity', a.description, a.category));
+  list(d.ctf).forEach(c => put('ctf', `${c.title}, ${c.rank || ''}`.replace(/, $/, ''), '#ctf', c.category, c.description)); list(d.experience).forEach(x => put('experience', x.title + (x.organization ? ' at ' + x.organization : ''), '#experience', x.description));
   return out;
 }
 const DULL = /^(systems?|engineering|analysis|technology|digital|model|assisted|and|the)$/i;

@@ -6,8 +6,8 @@ Run on 25 December 2026 with Chromium on Linux.
 
 | Test | Result |
 |---|---|
-| `python3 -m unittest discover -s tests` | 14 of 14 passed |
-| `node tests/browser.cjs` | 100 of 100 passed |
+| `python3 -m unittest discover -s tests` | 13 of 13 passed |
+| `node tests/browser.cjs` | 99 of 99 passed |
 
 ## What is covered
 
@@ -28,5 +28,5 @@ Run on 25 December 2026 with Chromium on Linux.
 - Safari and Firefox.
 - Frame rate on a real graphics card. The test machine has none.
 - The hidden Nirvaagi page with the real GitHub.
-- GitHub sync with a real account, and the deployment workflow.
+- The deployment workflow, which only runs on GitHub.
 - A screen reader.

@@ -1,19 +1,11 @@
 // Orbital scene: the original three-orbit globe, rebuilt in WebGL with a dotted land map.
 import * as THREE from 'three';
 import { LAND, LAND_COUNT } from './land.js';
-import { canvasTexture, tube } from './kit.js';
+import { tube } from './kit.js';
+import { buildSatellite } from './satellite.js';
 
 const ll = (lat, lon, r) => { const a = lat * Math.PI / 180, b = lon * Math.PI / 180; return new THREE.Vector3(r * Math.cos(a) * Math.sin(b), r * Math.sin(a), r * Math.cos(a) * Math.cos(b)); };
 const NODES = [[11.0, 77.0], [51.5, -.1], [1.35, 103.8], [35.7, 139.7], [-33.9, 18.4], [37.8, -122.4], [-23.5, -46.6], [25.2, 55.3]];
-
-function satellite(themed) {
-  const g = new THREE.Group(), panel = canvasTexture(256, 96, (c, w, h) => { c.fillStyle = '#16306e'; c.fillRect(0, 0, w, h); c.strokeStyle = '#7fb0ff'; c.lineWidth = 3; for (let i = 0; i <= 8; i++) { c.beginPath(); c.moveTo(i * w / 8, 0); c.lineTo(i * w / 8, h); c.stroke(); } for (let i = 0; i <= 3; i++) { c.beginPath(); c.moveTo(0, i * h / 3); c.lineTo(w, i * h / 3); c.stroke(); } });
-  const M = o => new THREE.MeshStandardMaterial(o), add = (geo, m, x = 0, y = 0, z = 0) => { const k = new THREE.Mesh(geo, m); k.position.set(x, y, z); g.add(k); return k; };
-  add(new THREE.BoxGeometry(.5, .6, .5), M({ color: '#d9ad55', metalness: .75, roughness: .35 })); add(new THREE.BoxGeometry(.52, .12, .52), M({ color: '#eef3fb', roughness: .4 }), 0, .3);
-  const pm = M({ map: panel, metalness: .4, roughness: .3, side: THREE.DoubleSide }); for (const s of [-1, 1]) { add(new THREE.BoxGeometry(1.5, .56, .03), pm, s * 1.15); add(new THREE.CylinderGeometry(.03, .03, .3, 8), M({ color: '#9aa8be', metalness: .8 }), s * .32).rotation.z = Math.PI / 2; }
-  const dish = add(new THREE.SphereGeometry(.28, 24, 12, 0, 6.3, 0, 1.1), M({ color: '#f2f6fc', side: THREE.DoubleSide, roughness: .4 }), 0, -.62); dish.rotation.x = 0;
-  const beacon = new THREE.MeshBasicMaterial(); themed.mat(beacon, 'cyan'); add(new THREE.SphereGeometry(.05, 10, 8), beacon, 0, .44); return g;
-}
 
 export function buildGlobe(themed, R = 10) {
   const root = new THREE.Group(), spin = new THREE.Group(); root.add(spin);
@@ -36,6 +28,6 @@ export function buildGlobe(themed, R = 10) {
   for (const [k, n] of NODES.entries()) { const p = ll(n[0], n[1], R * 1.01), m = new THREE.Mesh(new THREE.SphereGeometry(k ? .13 : .2, 16, 12), nm); m.position.copy(p); spin.add(m); if (!k) continue; const q = ll(...NODES[0], R * 1.01), mid = p.clone().add(q).normalize().multiplyScalar(R * (1.06 + p.distanceTo(q) / R * .24)); const c = new THREE.QuadraticBezierCurve3(p, mid, q); spin.add(tube(c, .028, am, 56)); const d = new THREE.Mesh(new THREE.SphereGeometry(.1, 10, 8), pm); spin.add(d); pulses.push([c, d, k * .13]); }
   const home = new THREE.Object3D(); home.position.copy(ll(...NODES[0], R * 1.03)); spin.add(home);
   // The original three orbits: radius, tilt, turn.
-  const rings = [[1.45, .47, .1, 'cyan'], [1.68, -.54, 1.7, 'violet'], [1.86, 1.03, .2, 'blue']].map(([r, tilt, turn, key], k) => { const g = new THREE.Group(); g.rotation.set(tilt, turn, 0, 'YXZ'); const m = new THREE.MeshBasicMaterial({ transparent: true, opacity: k === 2 ? .35 : .7 }); themed.mat(m, key); const t = new THREE.Mesh(new THREE.TorusGeometry(r * R * .92, .03, 8, 220), m); t.rotation.x = Math.PI / 2; g.add(t); const s = satellite(themed); s.scale.setScalar(1.05); g.add(s); root.add(g); return { g, s, r: r * R * .92, sp: .16 - k * .025, ph: k * 2.2 + .5 }; });
-  return { root, spin, home, sats: rings.map(r => r.s), tick: t => { rings.forEach(({ s, r, sp, ph }) => { const a = t * sp + ph; s.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); s.rotation.set(.3, -a, 0); }); pulses.forEach(([c, d, ph]) => c.getPoint((t * .16 + ph) % 1, d.position)); } };
+  const rings = [[1.45, .47, .1, 'cyan'], [1.68, -.54, 1.7, 'violet'], [1.86, 1.03, .2, 'blue']].map(([r, tilt, turn, key], k) => { const g = new THREE.Group(); g.rotation.set(tilt, turn, 0, 'YXZ'); const m = new THREE.MeshBasicMaterial({ transparent: true, opacity: k === 2 ? .35 : .7 }); themed.mat(m, key); const t = new THREE.Mesh(new THREE.TorusGeometry(r * R * .92, .03, 8, 220), m); t.rotation.x = Math.PI / 2; g.add(t); const craft = buildSatellite(themed), s = craft.root; s.scale.setScalar(.5); g.add(s); root.add(g); return { g, s, craft, r: r * R * .92, sp: .16 - k * .025, ph: k * 2.2 + .5 }; });
+  return { root, spin, home, sats: rings.map(r => r.s), tick: t => { rings.forEach(({ s, craft, r, sp, ph }) => { craft.set(1, t); const a = t * sp + ph; s.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); s.rotation.set(.3, -a, 0); }); pulses.forEach(([c, d, ph]) => c.getPoint((t * .16 + ph) % 1, d.position)); } };
 }

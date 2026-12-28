@@ -4,8 +4,8 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / 'editor'), str(ROOT / 'tools')]
-import nirvaagi, publish as pub, sync_github
+sys.path.insert(0, str(ROOT / 'editor'))
+import nirvaagi, publish as pub
 
 
 class Content(unittest.TestCase):
@@ -138,15 +138,6 @@ class Server(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertRegex(json.loads(body)['path'], r'^assets/uploads/[0-9a-f]{16}\.pdf$')
         self.assertEqual(self.call('POST', '/api/upload', b'<script>alert(1)</script>')[0], 400)
-
-
-class GitHubSync(unittest.TestCase):
-    def test_only_public_facts(self):
-        repos = [{'name': 'trace', 'created_at': '2026-11-02T10:00:00Z', 'html_url': 'https://github.com/x/trace', 'fork': False}, {'name': 'copy', 'created_at': '2026-11-03T10:00:00Z', 'html_url': 'u', 'fork': True}]
-        push = {'type': 'PushEvent', 'created_at': '2026-12-01T09:00:00Z', 'repo': {'name': 'x/trace'}, 'payload': {}}
-        items = sync_github.to_items(repos, [push, push, {**push, 'type': 'WatchEvent'}])
-        self.assertEqual([i['title'] for i in items], ['Pushed code to trace', 'New repository: trace'])
-        self.assertEqual(items[0]['description'], '2 pushes that day.')
 
 
 if __name__ == '__main__':

@@ -24,7 +24,6 @@ Edit a file in `content/`, then run `python3 editor/nirvaagi.py --publish`.
 | `projects.json` | Every project and its detail page |
 | `achievements.json`, `experience.json` | Achievements and internships |
 | `ctf.json` | Challenges and competitions |
-| `activities.json` | Activity feed entries added by hand |
 | `nova.json`, `viyug.json`, `garage.json` | One file per team or workspace, each with its own projects |
 | `skills.json` | Skill groups |
 | `site.json` | CTF categories, text on the 3D flight, GitHub username |

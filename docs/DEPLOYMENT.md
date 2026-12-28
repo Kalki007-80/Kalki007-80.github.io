@@ -6,7 +6,7 @@ The website is the `dist/` folder. Any static host works. No server or database 
 
 1. Create a repository and push this whole folder to the `main` branch.
 2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
-3. Open the **Actions** tab. The included workflow runs the tests, builds the public data, syncs GitHub if a username is set, and publishes.
+3. Open the **Actions** tab. The included workflow runs the tests, builds the public data and publishes.
 
 After that, every push updates the site. On a free GitHub plan, Pages needs a public repository, and then hidden records in `content/` can be read by others. Use option 2 if you want the repository private.
 
