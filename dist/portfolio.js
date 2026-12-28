@@ -73,7 +73,7 @@ const media = (r, label) => { const a = gallery([...list(r.images), ...list(r.ph
 const flow = steps => { const g = list(steps).map(s => typeof s === 'string' ? { name: s } : s).filter(s => good(s.name)); return g.length ? el('ol', 'flow', g.map(s => el('li', '', el('strong', '', s.name), good(s.detail) && el('span', '', s.detail)))) : null; };
 const docHead = (title, sub, intro, ...extra) => el('header', 'doc-head', el('h1', '', title), good(sub) && el('p', 'doc-sub', sub), good(intro) && el('p', 'lead', intro), ...extra);
 
-async function load(n) { const r = await fetch('data/' + n + '.json'); if (!r.ok) throw new Error(n + '.json: ' + r.status); return r.json(); }
+async function load(n) { const r = await fetch('data/' + n + '.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(n + '.json: ' + r.status); return r.json(); }
 const FILES = ['profile', 'projects', 'achievements', 'ctf', 'nova', 'viyug', 'garage', 'experience', 'skills', 'site', 'arena', 'meta'];
 export const data = Promise.all(FILES.map(load)).then(v => Object.fromEntries(FILES.map((n, i) => [n, v[i]])));
 

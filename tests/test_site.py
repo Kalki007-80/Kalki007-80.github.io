@@ -50,6 +50,18 @@ class Content(unittest.TestCase):
             finally:
                 pub.PUBLIC = old
 
+    def test_every_script_gets_the_same_version(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dist = Path(folder)
+            for f in [*(ROOT / 'dist').glob('*.js'), *(ROOT / 'dist').glob('*.html'), *(ROOT / 'dist').glob('*.css')]:
+                (dist / f.name).write_bytes(f.read_bytes())
+            mark = '?v=' + pub.stamp(dist)
+            self.assertIn(f"import('./scene.js{mark}')", (dist / 'flight.js').read_text(encoding='utf8'))
+            self.assertIn(f'src="portfolio.js{mark}"', (dist / 'index.html').read_text(encoding='utf8'))
+            for f in [*dist.glob('*.js'), *dist.glob('*.html')]:
+                if f.name != 'scene.js':
+                    self.assertNotRegex(f.read_text(encoding='utf8'), r"""(from |import\(|src=|href=)['"](\./)?[\w-]+\.(js|css)['"]""", f.name)
+
     def test_section_links_exist(self):
         ids = {p.name: set(re.findall(r'id="([^"]+)"', p.read_text(encoding='utf8'))) for p in (ROOT / 'dist').glob('*.html')}
         for page in (ROOT / 'dist').glob('*.html'):

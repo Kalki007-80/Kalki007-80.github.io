@@ -1,5 +1,5 @@
 """Turns content/ (everything, with placeholders and hidden records) into dist/data/ (public only)."""
-import json, os, re
+import hashlib, json, os, re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -72,11 +72,26 @@ def unused_uploads():
     return [f for f in (PUBLIC.parent / 'assets' / 'uploads').glob('*') if f.is_file() and f.name not in public]
 
 
+
+def stamp(folder):
+    """Adds the same version to every script and style address, so browsers fetch new files straight after an update."""
+    files = sorted([*folder.glob('*.js'), *folder.glob('*.css')])
+    version = hashlib.sha256(b''.join(f.read_bytes() for f in files)).hexdigest()[:10]
+    for page in folder.glob('*.html'):
+        text = page.read_text(encoding='utf8')
+        page.write_text(re.sub(r'((?:src|href)="[\w-]+\.(?:js|css))"', rf'\1?v={version}"', text), encoding='utf8')
+    for script in folder.glob('*.js'):
+        text = script.read_text(encoding='utf8')
+        script.write_text(re.sub(r"((?:\bfrom |\bimport\()'\./[\w-]+\.js)'", rf"\1?v={version}'", text), encoding='utf8')
+    return version
+
+
 if __name__ == '__main__':
     publish()
     if os.environ.get('GITHUB_ACTIONS') == 'true':  # only in the copy that is published, never in your folder
         for file in unused_uploads():
             file.unlink()
             print('Left out of the website, because no public record uses it:', file.name)
+        print('Version of the scripts and styles:', stamp(PUBLIC.parent))
     todo = [m for n in NAMES for m in missing(read(n), n)]
     print(f'Published {len(NAMES)} files to dist/data. {len(todo)} placeholders are still empty and stay hidden.')
