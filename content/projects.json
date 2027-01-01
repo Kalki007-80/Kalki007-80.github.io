@@ -6,12 +6,12 @@
     "category": "Cybersecurity",
     "status": "In development",
     "featured": true,
-    "description": "An offline interactive network investigation system that analyses packet captures, reconstructs communication events and answers natural-language questions using actual packet-level evidence.",
+    "description": "An interactive offline tool that analyses packet captures, reconstructs who communicated with whom, and answers plain-English questions with links to the packets behind each answer.",
     "problem": "Packet captures contain detailed evidence but can be difficult for learners to interpret.",
     "motivation": "[ADD WHY YOU CHOSE THIS PROJECT]",
     "role": "[ADD YOUR RESPONSIBILITY]",
     "contribution": "[ADD PROJECT CONTRIBUTION]",
-    "solution": "Use TShark and offline analysis to organize evidence, identify patterns and explain findings with traceable references.",
+    "solution": "Use TShark and offline analysis to organize the evidence and flag patterns, with each finding pointing back to its packets.",
     "technologies": [
       "Python",
       "TShark",
@@ -113,7 +113,7 @@
     "motivation": "[ADD WHY YOU CHOSE THIS PROJECT]",
     "role": "[ADD YOUR RESPONSIBILITY]",
     "contribution": "[ADD PROJECT CONTRIBUTION]",
-    "solution": "Proposed integration of hazard information, community verification, supply planning and low-connectivity alerts.",
+    "solution": "The proposal puts hazard information, community checks and supply planning in one system, with alerts for places with a weak connection.",
     "technologies": [
       "AI/ML",
       "Geospatial data",

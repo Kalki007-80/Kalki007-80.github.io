@@ -1,7 +1,7 @@
 {
   "id": "garage",
   "name": "KCT Garage",
-  "introduction": "This page is for my hardware work at KCT Garage: electronics, embedded systems, prototypes and competition builds.",
+  "introduction": "At KCT Garage I work on hardware: electronics, embedded systems, prototypes and competition builds.",
   "areas": [
     "Electronics",
     "Hardware experiments",

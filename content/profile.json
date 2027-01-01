@@ -6,10 +6,10 @@
     "degree": "B.E. Information Technology",
     "years": "2025–2029"
   },
-  "introduction": "I explore cybersecurity, digital forensics, Linux, systems and embedded engineering, and space technology. I learn by building practical systems, investigating evidence and working with engineering teams.",
+  "introduction": "I explore cybersecurity, digital forensics, Linux, systems and embedded engineering, and space technology. I learn by building and investigating. At the moment that means TRACE, an offline network investigation tool, rocket telemetry with Team VIYUG, and CTF practice.",
   "biography": [
-    "I am an engineering student at KCT, interested in understanding how systems work, from network packets and operating systems to sensors and wireless telemetry. My focus is on practical learning, thoughtful engineering decisions, technical documentation, collaboration and continuous improvement.",
-    "Cybersecurity is where I investigate: packet captures, forensics and capture the flag competitions. Systems and embedded engineering is where I build: Linux, microcontrollers, sensors and radio links. Space technology brings the two together, because a rocket's telemetry is evidence too, and it has to be read honestly.",
+    "I am an engineering student at KCT. I like understanding how systems work, from network packets and operating systems to sensors and wireless telemetry.",
+    "In cybersecurity I work on packet captures, forensics and capture the flag competitions. On the engineering side I build with Linux, microcontrollers, sensors and radio links. Rocketry needs both, because a rocket's telemetry is evidence too and has to be read honestly.",
     "I work with others on Team VIYUG, which flies model rockets with live telemetry, and with Team NOVA at iQube."
   ],
   "current_focus": [
