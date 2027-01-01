@@ -129,7 +129,7 @@
         "value": 199,
         "label": "199 m, highest value held on board"
       },
-      "note": "Height above the launch point, worked out from air pressure. The rocket was still 187 m up when the log stopped."
+      "note": "Height above the launch point, worked out from air pressure. The flight peaked at 199 m, and the rocket was still in the air when the log stopped."
     },
     {
       "id": "velocity",
@@ -254,7 +254,7 @@
     {
       "t": "92.4 to 93.4 s",
       "title": "Falling, then silence",
-      "detail": "197.1 m to 187.0 m. The last packet shows 9.4 m/s downward."
+      "detail": "The rocket falls from its 199 m peak. The last packet shows 9.4 m/s downward."
     }
   ],
   "findings": [
@@ -285,7 +285,7 @@
     },
     {
       "title": "The log ends in flight",
-      "evidence": "The station showed LANDED, but the last reading is 187 m and falling.",
+      "evidence": "The station showed LANDED, but the last reading shows the rocket still in the air and falling.",
       "next": "Check the landing detection. Keep recording until recovery."
     }
   ],
@@ -298,7 +298,7 @@
   "photos": [
     {
       "src": "assets/flight/ground-station.webp",
-      "alt": "Ground station dashboard showing 187.0 m altitude, 199.0 m maximum, SD FAIL and servo LOCKED"
+      "alt": "Ground station dashboard showing a maximum altitude of 199.0 m, SD FAIL and servo LOCKED"
     },
     {
       "src": "assets/flight/telemetry-charts.webp",

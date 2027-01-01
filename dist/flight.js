@@ -8,8 +8,9 @@ const progress = () => { const r = section.getBoundingClientRect(), len = r.heig
 const CH = { pad: [-1, -1, .07, .12], ascent: [.14, .17, .455, .49], deploy: [.495, .53, .83, .87], calls: [.9, .94, 1.07, 1.11], orbit: [1.15, 1.19, 1.265, 1.31], network: [1.43, 1.47, 9, 9] };
 const chapters = [...document.querySelectorAll('.chapter')], legs = [...document.querySelectorAll('#legs button')], legAt = [0, .13, .49, .88, 1.13, 1.37];
 const win = (p, [a, b, c, d]) => p <= a || p >= d ? 0 : p < b ? (p - a) / (b - a) : p > c ? 1 - (p - c) / (d - c) : 1;
-// Only readings stated in the report are shown as numbers. Nothing is made up in between.
-const READ = [[0, 0], [85, 1.9], [86, 35.1], [92.4, 197.1], [93.37, 187]], GAP = [86.15, 92.4];
+// Only readings stated in the report are shown as numbers. Nothing is made up in between. After the gap the counter shows the
+// highest point, 199 m, and its label says so. The rocket was already falling then.
+const READ = [[0, 0], [85, 1.9], [86, 35.1], [92.4, 199]], GAP = [86.15, 92.4];
 let words = {}; const setText = (n, t) => { if (n.textContent !== t) n.textContent = t; };
 function overlay(p) {
   for (const c of chapters) { const a = win(p, CH[c.dataset.chapter]); c.style.opacity = a; c.style.transform = `translateY(${((1 - a) * (p > CH[c.dataset.chapter][2] ? -18 : 18)).toFixed(1)}px)`; c.inert = a < .5; c.style.visibility = a ? 'visible' : 'hidden'; }
@@ -19,7 +20,7 @@ function overlay(p) {
 const pin = placePins($('pins')); $('pins').addEventListener('click', e => { const t = e.target.closest('.station')?.textContent; [...$('callList').querySelectorAll('a')].find(a => a.textContent === t)?.click(); });
 function onFrame(f) {
   overlay(f.p); pin(f.labels); $('veil').style.opacity = f.veil; const lost = f.sec > GAP[0] && f.sec < GAP[1], r = READ.filter(x => f.sec >= x[0] - .01).pop();
-  stage.classList.toggle('lost', lost); setText($('alt'), lost ? 'No data' : String(r[1])); $('altUnit').hidden = lost; setText($('altNote'), lost ? 'Last reading before the gap: 35.1 m' : 'Last recorded altitude'); setText($('logTime'), f.sec.toFixed(1) + ' s'); setText($('ascentText'), (lost ? words.gap : f.sec >= 92.4 ? words.ending : words.ascent) || '');
+  stage.classList.toggle('lost', lost); setText($('alt'), lost ? 'No data' : String(r[1])); $('altUnit').hidden = lost; setText($('altNote'), lost ? 'Last reading before the gap: 35.1 m' : f.sec >= GAP[1] ? 'Maximum recorded altitude' : 'Last recorded altitude'); setText($('logTime'), f.sec.toFixed(1) + ' s'); setText($('ascentText'), (lost ? words.gap : f.sec >= 92.4 ? words.ending : words.ascent) || '');
 }
 function fallback() { root.classList.add('no-flight'); chapters.forEach(c => { c.style.cssText = ''; c.inert = false; }); setText($('alt'), '199'); setText($('altNote'), 'Maximum recorded altitude'); data.then(d => setText($('ascentText'), d.site.flight?.ending || '')); }
 data.then(d => { words = d.site.flight || {}; if (words.deploy_title) setText($('deployTitle'), words.deploy_title); if (words.deploy) setText($('deployText'), words.deploy); if (words.calls_title) setText($('callsTitle'), words.calls_title); calls(d); }).catch(() => {});

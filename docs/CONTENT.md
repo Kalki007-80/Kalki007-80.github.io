@@ -65,7 +65,7 @@ Each project page answers eight questions. A question is hidden until its field 
 
 ## The satellite part of the flight
 
-The home page replays the real flight log first. After 187 m the journey is imagined, and the text says so. The wording is in `content/site.json` under `flight`: `deploy_title`, `deploy` and `calls_title`. The name on the satellite comes from `content/profile.json`. The satellite calls every published project by itself, up to eight, and fills the free places with the CTF arena and team pages.
+The home page replays the real flight log first. After the real flight, which peaked at 199 m, the journey is imagined, and the text says so. The wording is in `content/site.json` under `flight`: `deploy_title`, `deploy` and `calls_title`. The name on the satellite comes from `content/profile.json`. The satellite calls every published project by itself, up to eight, and fills the free places with the CTF arena and team pages.
 
 ## Photos
 

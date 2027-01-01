@@ -19,9 +19,9 @@
   "flight": {
     "ascent": "This is a real flight. Scrolling plays back the telemetry Team VIYUG logged on 22 December 2026.",
     "gap": "Most packets were lost here. The rocket turns to wireframe because nothing recorded shows where it was.",
-    "ending": "The log stops at 187 m, still falling. Parachute deployment was not confirmed.",
+    "ending": "The flight peaked at 199 m. The log stops while the rocket is still falling. Parachute deployment was not confirmed.",
     "deploy_title": "Next stop, orbit",
-    "deploy": "The real flight log ends at 187 m. From here on, the journey is imagined: the rocket reaches space and releases my satellite.",
+    "deploy": "The real flight reached 199 m. From here on, the journey is imagined: the rocket reaches space and releases my satellite.",
     "calls_title": "One satellite, every project",
     "orbit_title": "Security, systems and space",
     "network_title": "TRACE reads the network for evidence"
